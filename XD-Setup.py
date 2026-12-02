@@ -29,7 +29,7 @@ try:
 except NameError:
     pass  # Python 3
 
-VERSION = "4.5.0"
+VERSION = "4.6.0"
 
 # ---------------------------------------------------------------------------
 # Package catalogue
@@ -289,10 +289,12 @@ def banner():
             paint(":", "95;1"),
             paint(value, "92;1"))
 
-    name = " ".join("XD4RK-W4RR10R")
+    tool_name_top = " ".join("TERMUX-BASIC")
+    tool_name_bottom = " ".join("PACKAGE-SETUP")
     right = [
-        (colorize(name, len(name)), len(name)),
-        (colorize("Termux Basic Package Setup", 26), 26),
+        (colorize(tool_name_top, len(tool_name_top)), len(tool_name_top)),
+        (colorize(tool_name_bottom, len(tool_name_bottom)),
+         len(tool_name_bottom)),
         (paint("Version v{0}".format(VERSION), "93;1"),
          len("Version v{0}".format(VERSION))),
         ("", 0),

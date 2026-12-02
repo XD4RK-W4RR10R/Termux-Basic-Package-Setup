@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.6.0 — 2026-12-02
+
+### Changed
+
+- Banner heading: the big username at the top right is replaced by
+  the tool name itself, `TERMUX-BASIC PACKAGE-SETUP`, in spaced
+  gradient letters.
+
 ## 4.5.0 — 2026-12-02
 
 ### Changed

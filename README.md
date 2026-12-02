@@ -32,7 +32,8 @@ Created by **XD Jibon Mahmud** ([XD4RK-W4RR10R](https://github.com/XD4RK-W4RR10R
 - **Dry-run mode** — preview exactly what would happen first
 - **Compact mobile banner** — shown first when the tool runs: the
   author's GitHub profile photo as colour terminal pixels on one
-  side, username, version and profile info on the other side, in a
+  side, the tool name, version and profile info on the other side,
+  in a
   60-column gradient box; the menu / install process follows below
 
 ## Requirements
