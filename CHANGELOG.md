@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.2.5 — 2026-12-02
+
+### Added
+
+- README badge row at the top (Since 2023, License, Version,
+  Python, Platform, Package Managers) and a "Running since 2023"
+  note in both the README and the LICENSE, showing the tool was
+  first released in 2023.
+
 ## 5.2.4 — 2026-12-02
 
 ### Changed

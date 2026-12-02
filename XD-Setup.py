@@ -42,7 +42,7 @@ try:
 except NameError:
     pass  # Python 3
 
-VERSION = "5.2.4"
+VERSION = "5.2.5"
 
 # ---------------------------------------------------------------------------
 # Package catalogue

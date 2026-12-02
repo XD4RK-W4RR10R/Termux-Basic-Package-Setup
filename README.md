@@ -1,5 +1,12 @@
 # Termux Basic Package Setup
 
+![Since 2023](https://img.shields.io/badge/Since-2023-brightgreen)
+![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-red)
+![Version](https://img.shields.io/badge/Version-5.2.5-blue)
+![Python](https://img.shields.io/badge/Python-2.7%20%7C%203.x-3776AB?logo=python&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-Termux%20%7C%20Linux-black)
+![Package Managers](https://img.shields.io/badge/Package%20Managers-pkg%20%7C%20apt%20%7C%20dnf%20%7C%20pacman%20%7C%20zypper%20%7C%20apk-purple)
+
 <img src="XD%20Tools.jpg" width="175" align="right" alt="XD Tools">
 
 **All-in-one basic package setup for Termux and Linux.**
@@ -13,6 +20,9 @@ automatically (for example `python` → `python3` on Debian/Ubuntu,
 `golang` → `go` on Arch). Termux-only packages are skipped on Linux.
 
 Created by **XD Jibon Mahmud** ([XD4RK-W4RR10R](https://github.com/XD4RK-W4RR10R)).
+
+**Running since 2023** — first released in 2023 and continuously
+maintained and upgraded since then.
 
 ## Features
 
@@ -176,7 +186,7 @@ identical or substantially identical clone/remake of this tool
 presentation), selling it, commercial use, or republishing it as a
 standalone product requires prior written permission. See
 [LICENSE](LICENSE) for the full terms. This license applies to
-version 5.2.4 and later; earlier versions remain under the license
+version 5.2.5 and later; earlier versions remain under the license
 that accompanied them.
 
 Thanks for using my tool!
