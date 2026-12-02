@@ -1,5 +1,24 @@
 # Changelog
 
+## 4.1.0 — 2026-12-02
+
+### Added
+
+- The script now runs on **every Python version** available in Termux:
+  Python 2.7 and all Python 3.x releases. Start it with `python`,
+  `python2` or `python3` — whichever is installed.
+- `--with-python2` option to also install Python 2.7 for old tools
+  (end-of-life, so it is never installed by default).
+- `python-pip` added to the languages profile.
+
+### Changed
+
+- Everything follows the latest Termux repository versions (checked
+  2026-12-02): Python 3.14.10, Node.js 26 (`nodejs`, replacing
+  `nodejs-lts`), OpenJDK 25 (`openjdk-25`, replacing `openjdk-21`),
+  Go 1.27, Ruby 4.0, PHP 8.5. Package names stay unpinned, so future
+  repository updates are picked up automatically.
+
 ## 4.0.0 — 2026-12-02
 
 A modern rewrite of the original 2023 tool.

@@ -1,4 +1,5 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
 """
 Termux Basic Package Setup
 ==========================
@@ -8,27 +9,43 @@ profiles so nobody has to install everything one by one -- or install
 heavy tools they will never use.
 
 Created by XD Jibon Mahmud (XD4RK-W4RR10R).
-Version 4.0.0 -- a modern, readable rewrite of the original 2023 tool.
+
+Compatibility: this script runs on every Python version available in
+Termux -- Python 2.7 and all Python 3.x releases -- so it can be started
+with `python`, `python2` or `python3`, whichever is installed.
 """
 
-from __future__ import annotations
+from __future__ import print_function
 
 import argparse
 import os
-import shutil
 import subprocess
 import sys
+from collections import OrderedDict
 
-VERSION = "4.0.0"
+try:
+    input = raw_input  # Python 2
+except NameError:
+    pass  # Python 3
+
+VERSION = "4.1.0"
 
 # ---------------------------------------------------------------------------
 # Package catalogue
 # ---------------------------------------------------------------------------
-# Package names follow the current Termux main repository. Notable changes
-# from the 2023 release:
-#   * "java"        -> "openjdk-21" (the JDK package Termux ships today)
-#   * "python2"     -> removed (end of life since 2020)
-#   * "python-dev"/"python3" -> removed ("python" is Python 3 and provides it)
+# Package names follow the current Termux main repository and are not
+# pinned to a version, so `pkg` always installs the latest release the
+# repository offers. Checked 2026-12-02, that means for example:
+#   python     -> Python 3.14.10   (the latest Python 3 in Termux)
+#   nodejs     -> Node.js 26.x     (latest; nodejs-lts is the LTS line)
+#   openjdk-25 -> OpenJDK 25.x     (the latest JDK in Termux)
+#   golang / ruby / php -> latest Go / Ruby / PHP in the repository
+#
+# Notable changes from the 2023 release:
+#   * "java"        -> "openjdk-25" (latest JDK package Termux ships)
+#   * "python"      -> latest Python 3; it also provides "python3"
+#   * "python2"     -> optional only (--with-python2); Python 2.7 is
+#                      end-of-life, so it is not installed by default
 #   * "unrar"       -> "7zip" (handles rar/zip/7z archives)
 #   * "host"        -> covered by "dnsutils" (host, dig, nslookup)
 #   * "macchanger"  -> removed (not in the main repository; needs root)
@@ -37,8 +54,8 @@ VERSION = "4.0.0"
 # Anything that is unavailable on a given device/repository is skipped and
 # reported at the end instead of aborting the whole setup.
 
-CATEGORIES: dict[str, list[str]] = {
-    "core": [
+CATEGORIES = OrderedDict([
+    ("core", [
         "bash",
         "coreutils",
         "curl",
@@ -57,21 +74,22 @@ CATEGORIES: dict[str, list[str]] = {
         "tree",
         "file",
         "termux-tools",
-    ],
-    "languages": [
+    ]),
+    ("languages", [
         "python",
-        "nodejs-lts",
+        "python-pip",
+        "nodejs",
         "php",
         "ruby",
         "perl",
         "golang",
-        "openjdk-21",
+        "openjdk-25",
         "clang",
         "make",
         "cmake",
         "pkg-config",
-    ],
-    "network": [
+    ]),
+    ("network", [
         "nmap",
         "hydra",
         "dnsutils",
@@ -81,8 +99,8 @@ CATEGORIES: dict[str, list[str]] = {
         "w3m",
         "bmon",
         "whois",
-    ],
-    "utilities": [
+    ]),
+    ("utilities", [
         "fish",
         "proot",
         "proot-distro",
@@ -91,136 +109,152 @@ CATEGORIES: dict[str, list[str]] = {
         "htop",
         "wcalc",
         "bc",
-    ],
-    "fun": [
+    ]),
+    ("fun", [
         "figlet",
         "cowsay",
         "toilet",
         "cmatrix",
-    ],
-}
+    ]),
+])
 
-PROFILES: dict[str, list[str]] = {
-    "basic": ["core"],
-    "standard": ["core", "languages"],
-    "full": ["core", "languages", "network", "utilities", "fun"],
-    # A single category can also be selected as its own profile.
-    **{name: [name] for name in CATEGORIES},
-}
+PROFILES = OrderedDict([
+    ("basic", ["core"]),
+    ("standard", ["core", "languages"]),
+    ("full", ["core", "languages", "network", "utilities", "fun"]),
+])
+# A single category can also be selected as its own profile.
+for _category in CATEGORIES:
+    PROFILES[_category] = [_category]
 
 
 # ---------------------------------------------------------------------------
-# Small helpers
+# Small helpers (Python 2.7 + Python 3.x compatible)
 # ---------------------------------------------------------------------------
 
-def use_colour() -> bool:
+def use_colour():
     return sys.stdout.isatty() and "NO_COLOR" not in os.environ
 
 
-def paint(text: str, code: str) -> str:
-    return f"\033[{code}m{text}\033[0m" if use_colour() else text
+def paint(text, code):
+    if use_colour():
+        return "\033[{0}m{1}\033[0m".format(code, text)
+    return text
 
 
-def banner() -> None:
+def banner():
     print(paint("=" * 56, "96"))
     print(paint("  Termux Basic Package Setup", "96;1"))
-    print(f"  Version {VERSION}  |  Created by XD Jibon Mahmud")
+    print("  Version {0}  |  Created by XD Jibon Mahmud".format(VERSION))
+    print("  Running on Python {0}".format(sys.version.split()[0]))
     print(paint("=" * 56, "96"))
 
 
-def is_termux() -> bool:
+def is_termux():
     prefix = os.environ.get("PREFIX", "")
     return "com.termux" in prefix or os.path.isdir("/data/data/com.termux")
 
 
-def packages_for(profile: str) -> list[str]:
+def which(command):
+    for directory in os.environ.get("PATH", "").split(os.pathsep):
+        candidate = os.path.join(directory, command)
+        if os.path.isfile(candidate) and os.access(candidate, os.X_OK):
+            return candidate
+    return None
+
+
+def packages_for(profile, extra=None):
     """Ordered, de-duplicated package list for a profile."""
-    seen: set[str] = set()
-    result: list[str] = []
+    seen = set()
+    result = []
     for category in PROFILES[profile]:
         for package in CATEGORIES[category]:
             if package not in seen:
                 seen.add(package)
                 result.append(package)
+    for package in extra or []:
+        if package not in seen:
+            seen.add(package)
+            result.append(package)
     return result
 
 
-def run(command: list[str], dry_run: bool = False) -> int:
+def run(command, dry_run=False):
     print(paint("$ " + " ".join(command), "93"))
     if dry_run:
         return 0
     try:
-        return subprocess.run(command, check=False).returncode
-    except FileNotFoundError:
-        print(paint(f"  command not found: {command[0]}", "91"))
+        return subprocess.call(command)
+    except OSError:
+        print(paint("  command not found: {0}".format(command[0]), "91"))
         return 127
 
 
-def is_installed(package: str) -> bool:
-    if shutil.which("dpkg-query") is None:
+def capture(command):
+    """Run a command and return (returncode, stdout as text)."""
+    try:
+        process = subprocess.Popen(
+            command, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    except OSError:
+        return 127, ""
+    output = process.communicate()[0]
+    if not isinstance(output, str):
+        output = output.decode("utf-8", "replace")
+    return process.returncode, output
+
+
+def is_installed(package):
+    if which("dpkg-query") is None:
         return False
-    result = subprocess.run(
-        ["dpkg-query", "-W", "-f=${Status}", package],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    return result.returncode == 0 and "install ok installed" in result.stdout
+    code, output = capture(
+        ["dpkg-query", "-W", "-f=${Status}", package])
+    return code == 0 and "install ok installed" in output
 
 
-def is_available(package: str) -> bool:
+def is_available(package):
     """True if the configured repositories know this package.
 
     Virtual packages (provided by another package) count as available.
     If apt-cache is missing we assume available and let pkg decide.
     """
-    if shutil.which("apt-cache") is None:
+    if which("apt-cache") is None:
         return True
-    result = subprocess.run(
-        ["apt-cache", "show", package],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if result.returncode == 0 and result.stdout.strip():
+    code, output = capture(["apt-cache", "show", package])
+    if code == 0 and output.strip():
         return True
-    result = subprocess.run(
-        ["apt-cache", "showpkg", package],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    _, _, providers = result.stdout.partition("Reverse Provides:")
+    code, output = capture(["apt-cache", "showpkg", package])
+    providers = output.partition("Reverse Provides:")[2]
     return bool(providers.strip())
 
 
-def confirm(question: str, assume_yes: bool) -> bool:
+def confirm(question, assume_yes):
     if assume_yes:
         return True
     try:
-        answer = input(f"{question} [y/N]: ").strip().lower()
+        answer = input("{0} [y/N]: ".format(question)).strip().lower()
     except (EOFError, KeyboardInterrupt):
         print()
         return False
-    return answer in {"y", "yes"}
+    return answer in ("y", "yes")
 
 
 # ---------------------------------------------------------------------------
 # Core actions
 # ---------------------------------------------------------------------------
 
-def print_catalogue(profile: str | None = None) -> None:
+def print_catalogue(profile=None):
     profiles = [profile] if profile else ["basic", "standard", "full"]
     for name in profiles:
         packages = packages_for(name)
-        print(f"\n{name} ({len(packages)} packages):")
+        print("\n{0} ({1} packages):".format(name, len(packages)))
         for category in PROFILES[name]:
-            print(f"  {category}: {', '.join(CATEGORIES[category])}")
+            print("  {0}: {1}".format(
+                category, ", ".join(CATEGORIES[category])))
 
 
-def install(profile: str, *, dry_run: bool, upgrade: bool) -> int:
-    packages = packages_for(profile)
-    print(f"\nProfile '{profile}': {len(packages)} packages")
+def install(profile, dry_run=False, upgrade=True, extra=None):
+    packages = packages_for(profile, extra)
+    print("\nProfile '{0}': {1} packages".format(profile, len(packages)))
     print(", ".join(packages))
 
     if upgrade:
@@ -230,7 +264,7 @@ def install(profile: str, *, dry_run: bool, upgrade: bool) -> int:
             print(paint("Upgrade reported problems; continuing anyway.", "91"))
 
     if dry_run:
-        run(["pkg", "install", "-y", *packages], dry_run=True)
+        run(["pkg", "install", "-y"] + packages, dry_run=True)
         print("\nDry run only -- nothing was installed.")
         return 0
 
@@ -239,11 +273,11 @@ def install(profile: str, *, dry_run: bool, upgrade: bool) -> int:
     available = [p for p in todo if is_available(p)]
     unavailable = [p for p in todo if p not in available]
 
-    failed: list[str] = []
+    failed = []
     if available:
         # One batch install is much faster; if it fails, retry one by one
         # so a single broken package cannot block the rest.
-        if run(["pkg", "install", "-y", *available]) != 0:
+        if run(["pkg", "install", "-y"] + available) != 0:
             print(paint("\nBatch install failed; retrying one by one...", "93"))
             for package in available:
                 if run(["pkg", "install", "-y", package]) != 0:
@@ -251,37 +285,35 @@ def install(profile: str, *, dry_run: bool, upgrade: bool) -> int:
     installed_now = [p for p in available if p not in failed]
 
     print(paint("\n--- Summary ---", "96;1"))
-    print(f"Already installed : {len(already)}")
-    print(f"Installed now     : {len(installed_now)}")
+    print("Already installed : {0}".format(len(already)))
+    print("Installed now     : {0}".format(len(installed_now)))
     if unavailable:
-        print(f"Not available     : {', '.join(unavailable)}")
+        print("Not available     : {0}".format(", ".join(unavailable)))
     if failed:
-        print(paint(f"Failed            : {', '.join(failed)}", "91"))
+        print(paint("Failed            : {0}".format(", ".join(failed)), "91"))
         print("Check your connection/mirror, then run the tool again.")
         return 1
     print(paint("Setup complete. Happy hacking -- ethically!", "92"))
     return 0
 
 
-def setup_storage(dry_run: bool) -> None:
-    if shutil.which("termux-setup-storage") is None and not dry_run:
+def setup_storage(dry_run):
+    if which("termux-setup-storage") is None and not dry_run:
         print("termux-setup-storage not found; skipping storage setup.")
         return
     print("\nSetting up shared storage access (allow the permission prompt)...")
     run(["termux-setup-storage"], dry_run)
 
 
-def choose_profile_interactively() -> str | None:
+def choose_profile_interactively():
     print(
-        """
-What do you want to install?
-  [1] Basic     - core tools only
-  [2] Standard  - core + programming languages (recommended)
-  [3] Full      - everything, including network tools
-  [4] Network   - network/security tools only
-  [5] List      - show all packages and exit
-  [0] Exit
-"""
+        "\nWhat do you want to install?\n"
+        "  [1] Basic     - core tools only\n"
+        "  [2] Standard  - core + programming languages (recommended)\n"
+        "  [3] Full      - everything, including network tools\n"
+        "  [4] Network   - network/security tools only\n"
+        "  [5] List      - show all packages and exit\n"
+        "  [0] Exit\n"
     )
     try:
         choice = input("Enter your choice [2]: ").strip() or "2"
@@ -302,7 +334,7 @@ What do you want to install?
 # Entry point
 # ---------------------------------------------------------------------------
 
-def parse_args(argv: list[str]) -> argparse.Namespace:
+def parse_args(argv):
     parser = argparse.ArgumentParser(
         description="Install basic Termux packages by profile.",
     )
@@ -332,6 +364,11 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         help="skip 'pkg update' and 'pkg upgrade' before installing",
     )
     parser.add_argument(
+        "--with-python2",
+        action="store_true",
+        help="also install Python 2.7 (end-of-life; only for old tools)",
+    )
+    parser.add_argument(
         "--storage",
         action="store_true",
         help="also run termux-setup-storage at the end",
@@ -344,12 +381,12 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument(
         "-v", "--version",
         action="version",
-        version=f"%(prog)s {VERSION}",
+        version="%(prog)s {0}".format(VERSION),
     )
     return parser.parse_args(argv)
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv=None):
     args = parse_args(sys.argv[1:] if argv is None else argv)
     banner()
 
@@ -383,14 +420,27 @@ def main(argv: list[str] | None = None) -> int:
                 print(paint("Invalid choice.", "91"))
                 return 2
 
+    extra = ["python2"] if args.with_python2 else []
+    if extra:
+        print(paint(
+            "\nNote: Python 2.7 is end-of-life and receives no security "
+            "fixes.\nIt will be installed only because --with-python2 "
+            "was given.", "93"))
+
     print_catalogue(profile)
+    if extra:
+        print("  extra: python2")
     if not args.dry_run and not confirm(
-        f"\nInstall the '{profile}' profile?", args.yes
-    ):
+            "\nInstall the '{0}' profile?".format(profile), args.yes):
         print("Cancelled.")
         return 0
 
-    result = install(profile, dry_run=args.dry_run, upgrade=not args.no_upgrade)
+    result = install(
+        profile,
+        dry_run=args.dry_run,
+        upgrade=not args.no_upgrade,
+        extra=extra,
+    )
 
     if args.storage or (
         result == 0
@@ -404,4 +454,4 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

@@ -20,6 +20,13 @@ Created by **XD Jibon Mahmud** ([XD4RK-W4RR10R](https://github.com/XD4RK-W4RR10R
 - **Safe to re-run** — already-installed packages are skipped
 - **Resilient** — a package that is unavailable or fails to install is
   reported at the end and does not block the rest of the setup
+- **Latest versions** — package names are not pinned, so `pkg` always
+  installs the newest release in the Termux repository (checked
+  2026-12-02: Python 3.14.10, Node.js 26, OpenJDK 25, Go 1.27,
+  Ruby 4.0, PHP 8.5)
+- **Runs on every Python** — the script itself works with Python 2.7
+  and all Python 3.x versions, so `python`, `python2` or `python3`
+  can all start it
 - **Readable source** — plain Python, no obfuscation; read it before you
   run it
 - **Dry-run mode** — preview exactly what would happen first
@@ -42,6 +49,9 @@ cd Termux-Basic-Package-Setup
 python XD-Setup.py
 ```
 
+`python`, `python2` and `python3` all work — use whichever Python
+version you already have installed.
+
 Then choose a profile from the menu. `Standard` is the recommended
 starting point for most users.
 
@@ -62,6 +72,7 @@ python XD-Setup.py --profile network  # network tools only
 python XD-Setup.py --list             # show packages, install nothing
 python XD-Setup.py --dry-run          # preview commands, install nothing
 python XD-Setup.py --profile full --yes --storage   # no prompts + storage
+python XD-Setup.py --with-python2   # also install Python 2.7 (old tools)
 ```
 
 | Option | Meaning |
@@ -71,6 +82,7 @@ python XD-Setup.py --profile full --yes --storage   # no prompts + storage
 | `-n`, `--dry-run` | Show what would run, change nothing |
 | `-y`, `--yes` | Do not ask for confirmation |
 | `--no-upgrade` | Skip `pkg update` / `pkg upgrade` first |
+| `--with-python2` | Also install Python 2.7 (end-of-life; old tools only) |
 | `--storage` | Run `termux-setup-storage` at the end |
 | `-v`, `--version` | Show the tool version |
 
@@ -79,7 +91,7 @@ python XD-Setup.py --profile full --yes --storage   # no prompts + storage
 | Category | Packages |
 | --- | --- |
 | **core** | bash, coreutils, curl, wget, git, nano, vim, zip, unzip, tar, 7zip, openssl, openssh, gnupg, jq, tree, file, termux-tools |
-| **languages** | python, nodejs-lts, php, ruby, perl, golang, openjdk-21, clang, make, cmake, pkg-config |
+| **languages** | python (latest Python 3), python-pip, nodejs (latest), php, ruby, perl, golang, openjdk-25, clang, make, cmake, pkg-config |
 | **network** | nmap, hydra, dnsutils, net-tools, iproute2, tor, w3m, bmon, whois |
 | **utilities** | fish, proot, proot-distro, termux-api, tmux, htop, wcalc, bc |
 | **fun** | figlet, cowsay, toilet, cmatrix |
@@ -97,7 +109,7 @@ and shipped as an obfuscated script. v4.0.0 is a clean rewrite:
 
 - Uses `pkg`, the package manager Termux recommends
 - Updated/renamed packages, duplicates and dead packages removed
-- Added Node.js LTS, 7zip, jq, tmux, proot-distro and more
+- Added Node.js, 7zip, jq, tmux, proot-distro and more
 - Profiles, `--list`, `--dry-run`, install summary and error reporting
 - Source is readable — the old `XD-Setup-Enc.py` is gone
 
