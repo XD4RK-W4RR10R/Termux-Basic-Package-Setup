@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520" role="img" aria-label="Termux Basic Package Setup banner">
+  <defs>
+    <linearGradient id="rainbow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff1744"/>
+      <stop offset="18%" stop-color="#ff9100"/>
+      <stop offset="36%" stop-color="#ffea00"/>
+      <stop offset="54%" stop-color="#00e676"/>
+      <stop offset="72%" stop-color="#00b0ff"/>
+      <stop offset="88%" stop-color="#651fff"/>
+      <stop offset="100%" stop-color="#d500f9"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#05070d"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="4" y="4" width="1272" height="512" rx="28" fill="#08080e" stroke="url(#rainbow)" stroke-width="6"/>
+
+  <!-- Terminal window -->
+  <rect x="56" y="72" width="430" height="376" rx="18" fill="url(#panel)" stroke="#263238" stroke-width="2"/>
+  <circle cx="92" cy="108" r="10" fill="#ff5252"/>
+  <circle cx="126" cy="108" r="10" fill="#ffd740"/>
+  <circle cx="160" cy="108" r="10" fill="#69f0ae"/>
+  <text x="196" y="117" font-family="monospace" font-size="21" fill="#90a4ae">XD-Setup.py</text>
+  <line x1="56" y1="140" x2="486" y2="140" stroke="#263238" stroke-width="2"/>
+
+  <text x="86" y="196" font-family="monospace" font-size="25" fill="#69f0ae">$ python XD-Setup.py</text>
+  <text x="86" y="248" font-family="monospace" font-size="24" fill="#e0f2f1">[1] Basic</text>
+  <text x="86" y="292" font-family="monospace" font-size="24" fill="#80d8ff">[2] Standard ⭐</text>
+  <text x="86" y="336" font-family="monospace" font-size="24" fill="#e0f2f1">[3] Advanced</text>
+  <text x="86" y="380" font-family="monospace" font-size="24" fill="#e0f2f1">[4] Full</text>
+  <text x="86" y="424" font-family="monospace" font-size="22" fill="#ffd740">Running since 2023</text>
+
+  <!-- Title -->
+  <text x="548" y="150" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="800" letter-spacing="3" fill="url(#rainbow)">TERMUX-BASIC</text>
+  <text x="548" y="228" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="800" letter-spacing="3" fill="url(#rainbow)">PACKAGE-SETUP</text>
+  <text x="552" y="282" font-family="Arial, Helvetica, sans-serif" font-size="31" fill="#eceff1">All-in-one setup for Termux &amp; Linux</text>
+  <text x="552" y="326" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#90a4ae">by XD Jibon Mahmud (XD4RK-W4RR10R)</text>
+
+  <!-- Chips -->
+  <g font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">
+    <rect x="552" y="366" width="190" height="48" rx="24" fill="#00c853"/>
+    <text x="647" y="398" text-anchor="middle" fill="#ffffff">Since 2023</text>
+
+    <rect x="762" y="366" width="170" height="48" rx="24" fill="#2962ff"/>
+    <text x="847" y="398" text-anchor="middle" fill="#ffffff">v5.2.7</text>
+
+    <rect x="952" y="366" width="250" height="48" rx="24" fill="#6a1b9a"/>
+    <text x="1077" y="398" text-anchor="middle" fill="#ffffff">Termux | Linux</text>
+  </g>
+</svg>

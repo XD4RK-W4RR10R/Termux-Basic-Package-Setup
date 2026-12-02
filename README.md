@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="XD%20Tools.jpg" width="230" alt="XD Tools">
+<img src="assets/banner.svg" width="900" alt="Termux Basic Package Setup banner">
 
 # ⚡ Termux Basic Package Setup
 
@@ -8,7 +8,7 @@
 
 ![Since 2023](https://img.shields.io/badge/Since-2023-brightgreen?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-red?style=for-the-badge)
-![Version](https://img.shields.io/badge/Version-5.2.6-blue?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-5.2.7-blue?style=for-the-badge)
 
 ![Python](https://img.shields.io/badge/Python-2.7%20%7C%203.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Termux%20%7C%20Linux-black?style=for-the-badge)
@@ -221,7 +221,7 @@ identical or substantially identical clone/remake of this tool
 presentation), selling it, commercial use, or republishing it as a
 standalone product requires prior written permission. See
 [LICENSE](LICENSE) for the full terms. This license applies to
-version 5.2.6 and later; earlier versions remain under the license
+version 5.2.7 and later; earlier versions remain under the license
 that accompanied them.
 
 ---

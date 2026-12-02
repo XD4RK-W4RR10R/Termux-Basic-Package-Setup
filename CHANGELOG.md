@@ -1,5 +1,15 @@
 # Changelog
 
+## 5.2.7 — 2026-12-02
+
+### Changed
+
+- Replaced the old `XD Tools.jpg` header image with a new updated
+  banner (`assets/banner.svg`) matching the current tool: terminal
+  menu preview, gradient tool name, author credit, and
+  Since 2023 / version / Termux-Linux chips. The old image file
+  was removed from the repository.
+
 ## 5.2.6 — 2026-12-02
 
 ### Changed
