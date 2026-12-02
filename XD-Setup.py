@@ -34,7 +34,7 @@ try:
 except NameError:
     pass  # Python 3
 
-VERSION = "5.2.0"
+VERSION = "5.2.1"
 
 # ---------------------------------------------------------------------------
 # Package catalogue
@@ -699,10 +699,11 @@ def back_or_exit():
     Returns True to go back to the main menu, False to exit.
     """
     while True:
+        print()
+        print("  {0} Back to main menu".format(paint("[B]", "96;1")))
+        print("  {0} Exit".format(paint("[0]", "91;1")))
         try:
-            choice = input(
-                "\n  [B] Back to main menu    [0] Exit\n"
-                "Enter your choice [B]: ").strip().lower() or "b"
+            choice = input("Enter your choice [B]: ").strip().lower() or "b"
         except (EOFError, KeyboardInterrupt):
             print()
             return False
@@ -719,12 +720,13 @@ def profile_action(profile):
     Returns "install", "back" or "exit".
     """
     while True:
+        print()
+        print("  {0} Install '{1}' profile".format(
+            paint("[Y]", "92;1"), profile))
+        print("  {0} Back to main menu".format(paint("[B]", "96;1")))
+        print("  {0} Exit".format(paint("[0]", "91;1")))
         try:
-            choice = input(
-                "\n  [Y] Install '{0}' profile    "
-                "[B] Back to main menu    [0] Exit\n"
-                "Enter your choice [Y]: ".format(profile)
-            ).strip().lower() or "y"
+            choice = input("Enter your choice [Y]: ").strip().lower() or "y"
         except (EOFError, KeyboardInterrupt):
             print()
             return "exit"

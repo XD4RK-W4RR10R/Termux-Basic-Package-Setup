@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.2.1 — 2026-12-02
+
+### Fixed
+
+- Sub-menu buttons are now neatly stacked one per line with
+  colour-coded keys, instead of one long line that wrapped
+  messily on mobile screens.
+
 ## 5.2.0 — 2026-12-02
 
 ### Added
