@@ -4,9 +4,14 @@
 Termux Basic Package Setup
 ==========================
 
-Install the common packages a new Termux user needs, grouped into
-profiles so nobody has to install everything one by one -- or install
-heavy tools they will never use.
+Install the common packages a new Termux or Linux user needs, grouped
+into profiles so nobody has to install everything one by one -- or
+install heavy tools they will never use.
+
+Supported platforms: Termux (pkg) and Linux distributions using
+apt (Debian/Ubuntu/Kali), dnf (Fedora/RHEL), pacman (Arch/Manjaro),
+zypper (openSUSE) or apk (Alpine). Package names are translated per
+platform automatically; Termux-only packages are skipped on Linux.
 
 Created by XD Jibon Mahmud (XD4RK-W4RR10R).
 
@@ -29,7 +34,7 @@ try:
 except NameError:
     pass  # Python 3
 
-VERSION = "4.6.0"
+VERSION = "5.0.0"
 
 # ---------------------------------------------------------------------------
 # Package catalogue
@@ -339,6 +344,138 @@ def which(command):
     return None
 
 
+# Package names that differ outside Termux, per package manager.
+# None means "not available / not needed on this platform" (skipped
+# and reported). Names not listed here are the same everywhere.
+PACKAGE_MAP = {
+    "apt": {
+        "termux-tools": None, "termux-api": None, "proot-distro": None,
+        "python": "python3", "python-pip": "python3-pip",
+        "openjdk-25": "default-jdk", "7zip": "p7zip-full",
+        "fd": "fd-find", "lua54": "lua5.4", "android-tools": "adb",
+        "libsqlite": "sqlite3", "mariadb": "mariadb-server",
+        "redis": "redis-server", "rust": "cargo",
+        "openssh": "openssh-client",
+        "ninja": "ninja-build",
+    },
+    "dnf": {
+        "termux-tools": None, "termux-api": None, "proot-distro": None,
+        "python": "python3", "python-pip": "python3-pip",
+        "python2": "python2.7",
+        "openjdk-25": "java-latest-openjdk-devel", "7zip": "p7zip",
+        "dnsutils": "bind-utils", "iproute2": "iproute",
+        "netcat-openbsd": "netcat", "pkg-config": "pkgconf-pkg-config",
+        "build-essential": "gcc", "fd": "fd-find", "lua54": "lua",
+        "libsqlite": "sqlite", "mariadb": "mariadb-server",
+        "postgresql": "postgresql-server", "rust": "cargo",
+        "ninja": "ninja-build", "gnupg": "gnupg2",
+    },
+    "pacman": {
+        "termux-tools": None, "termux-api": None, "proot-distro": None,
+        "golang": "go", "openjdk-25": "jdk-openjdk",
+        "pkg-config": "pkgconf", "dnsutils": "bind",
+        "netcat-openbsd": "openbsd-netcat",
+        "build-essential": "base-devel", "lua54": "lua",
+        "libsqlite": "sqlite", "gh": "github-cli",
+    },
+    "zypper": {
+        "termux-tools": None, "termux-api": None, "proot-distro": None,
+        "python": "python3", "python-pip": "python3-pip",
+        "golang": "go", "openjdk-25": "java-openjdk",
+        "7zip": "p7zip", "dnsutils": "bind-utils",
+        "build-essential": "gcc", "fd": "fd",
+        "libsqlite": "sqlite3", "postgresql": "postgresql-server",
+        "rust": "cargo", "ninja": "ninja",
+    },
+    "apk": {
+        "termux-tools": None, "termux-api": None, "proot-distro": None,
+        "python": "python3", "python-pip": "py3-pip",
+        "golang": "go", "openjdk-25": "openjdk21",
+        "pkg-config": "pkgconf", "dnsutils": "bind-tools",
+        "build-essential": "build-base", "lua54": "lua5.4",
+        "libsqlite": "sqlite", "gh": "github-cli", "rust": "cargo",
+    },
+}
+
+# Install/update commands per package manager. "update" refreshes the
+# package index, "upgrade" upgrades installed packages, "install"
+# takes package names appended at the end.
+MANAGER_COMMANDS = {
+    "pkg":    {"update": ["pkg", "update"],
+               "upgrade": ["pkg", "upgrade", "-y"],
+               "install": ["pkg", "install", "-y"]},
+    "apt":    {"update": ["apt-get", "update"],
+               "upgrade": ["apt-get", "upgrade", "-y"],
+               "install": ["apt-get", "install", "-y"]},
+    "dnf":    {"update": None,
+               "upgrade": ["dnf", "upgrade", "-y"],
+               "install": ["dnf", "install", "-y"]},
+    "pacman": {"update": None,
+               "upgrade": ["pacman", "-Syu", "--noconfirm"],
+               "install": ["pacman", "-S", "--needed", "--noconfirm"]},
+    "zypper": {"update": ["zypper", "--non-interactive", "refresh"],
+               "upgrade": ["zypper", "--non-interactive", "update"],
+               "install": ["zypper", "--non-interactive", "install"]},
+    "apk":    {"update": ["apk", "update"],
+               "upgrade": ["apk", "upgrade"],
+               "install": ["apk", "add"]},
+}
+
+
+def detect_platform():
+    """Return (platform_name, package_manager or None)."""
+    if is_termux():
+        return "Termux", "pkg"
+    for manager, command in [("apt", "apt-get"), ("dnf", "dnf"),
+                             ("pacman", "pacman"), ("zypper", "zypper"),
+                             ("apk", "apk")]:
+        if which(command) is not None:
+            name = "Linux"
+            try:
+                with open("/etc/os-release") as handle:
+                    for line in handle:
+                        if line.startswith("PRETTY_NAME="):
+                            name = line.split("=", 1)[1].strip().strip('"')
+                            break
+            except (IOError, OSError):
+                pass
+            return name, manager
+    return "unknown", None
+
+
+def sudo_prefix(manager):
+    """Linux package managers need root; use sudo when not root."""
+    if manager in (None, "pkg"):
+        return []
+    try:
+        if os.geteuid() == 0:
+            return []
+    except AttributeError:
+        return []
+    if which("sudo") is not None:
+        return ["sudo"]
+    print(paint("Warning: not running as root and sudo not found; "
+                "installs will probably fail.", "91"))
+    return []
+
+
+def translate_packages(packages, manager):
+    """Map Termux package names to this platform's names.
+
+    Returns (translated, skipped) with duplicates removed.
+    """
+    mapping = PACKAGE_MAP.get(manager, {})
+    translated = []
+    skipped = []
+    for package in packages:
+        name = mapping.get(package, package)
+        if name is None:
+            skipped.append(package)
+        elif name not in translated:
+            translated.append(name)
+    return translated, skipped
+
+
 def packages_for(profile, extra=None):
     """Ordered, de-duplicated package list for a profile."""
     seen = set()
@@ -379,28 +516,43 @@ def capture(command):
     return process.returncode, output
 
 
-def is_installed(package):
-    if which("dpkg-query") is None:
-        return False
-    code, output = capture(
-        ["dpkg-query", "-W", "-f=${Status}", package])
-    return code == 0 and "install ok installed" in output
+def is_installed(package, manager):
+    if manager in ("pkg", "apt"):
+        if which("dpkg-query") is None:
+            return False
+        code, output = capture(
+            ["dpkg-query", "-W", "-f=${Status}", package])
+        return code == 0 and "install ok installed" in output
+    if manager in ("dnf", "zypper"):
+        return capture(["rpm", "-q", package])[0] == 0
+    if manager == "pacman":
+        return capture(["pacman", "-Q", package])[0] == 0
+    if manager == "apk":
+        return capture(["apk", "info", "-e", package])[0] == 0
+    return False
 
 
-def is_available(package):
+def is_available(package, manager):
     """True if the configured repositories know this package.
 
-    Virtual packages (provided by another package) count as available.
-    If apt-cache is missing we assume available and let pkg decide.
+    For dnf/zypper there is no cheap exact check, so we assume
+    available and let the install step report failures.
     """
-    if which("apt-cache") is None:
-        return True
-    code, output = capture(["apt-cache", "show", package])
-    if code == 0 and output.strip():
-        return True
-    code, output = capture(["apt-cache", "showpkg", package])
-    providers = output.partition("Reverse Provides:")[2]
-    return bool(providers.strip())
+    if manager in ("pkg", "apt"):
+        if which("apt-cache") is None:
+            return True
+        code, output = capture(["apt-cache", "show", package])
+        if code == 0 and output.strip():
+            return True
+        code, output = capture(["apt-cache", "showpkg", package])
+        providers = output.partition("Reverse Provides:")[2]
+        return bool(providers.strip())
+    if manager == "pacman":
+        return capture(["pacman", "-Si", package])[0] == 0
+    if manager == "apk":
+        code, output = capture(["apk", "search", "--exact", package])
+        return code == 0 and bool(output.strip())
+    return True
 
 
 def confirm(question, assume_yes):
@@ -428,52 +580,69 @@ def print_catalogue(profile=None):
                 category, ", ".join(CATEGORIES[category])))
 
 
-def install(profile, dry_run=False, upgrade=True, extra=None):
-    packages = packages_for(profile, extra)
+def install(profile, manager, dry_run=False, upgrade=True, extra=None):
+    packages, skipped = translate_packages(
+        packages_for(profile, extra), manager)
+    commands = MANAGER_COMMANDS[manager]
+    prefix = sudo_prefix(manager)
+    if manager == "apt":
+        os.environ.setdefault("DEBIAN_FRONTEND", "noninteractive")
     print("\nProfile '{0}': {1} packages".format(profile, len(packages)))
     print(", ".join(packages))
+    if skipped:
+        print("Skipped on this platform: {0}".format(", ".join(skipped)))
 
     if upgrade:
-        if run(["pkg", "update"], dry_run) != 0:
-            print(paint("Package list update failed; continuing anyway.", "91"))
-        if run(["pkg", "upgrade", "-y"], dry_run) != 0:
-            print(paint("Upgrade reported problems; continuing anyway.", "91"))
+        if commands["update"]:
+            if run(prefix + commands["update"], dry_run) != 0:
+                print(paint("Package list update failed; "
+                            "continuing anyway.", "91"))
+        if run(prefix + commands["upgrade"], dry_run) != 0:
+            print(paint("Upgrade reported problems; continuing anyway.",
+                        "91"))
+    elif commands["update"]:
+        # Still refresh the index so installs find current packages.
+        run(prefix + commands["update"], dry_run)
 
     if dry_run:
-        run(["pkg", "install", "-y"] + packages, dry_run=True)
+        run(prefix + commands["install"] + packages, dry_run=True)
         print("\nDry run only -- nothing was installed.")
         return 0
 
-    already = [p for p in packages if is_installed(p)]
+    already = [p for p in packages if is_installed(p, manager)]
     todo = [p for p in packages if p not in already]
-    available = [p for p in todo if is_available(p)]
+    available = [p for p in todo if is_available(p, manager)]
     unavailable = [p for p in todo if p not in available]
 
     failed = []
     if available:
         # One batch install is much faster; if it fails, retry one by one
         # so a single broken package cannot block the rest.
-        if run(["pkg", "install", "-y"] + available) != 0:
-            print(paint("\nBatch install failed; retrying one by one...", "93"))
+        if run(prefix + commands["install"] + available) != 0:
+            print(paint("\nBatch install failed; retrying one by one...",
+                        "93"))
             for package in available:
-                if run(["pkg", "install", "-y", package]) != 0:
+                if run(prefix + commands["install"] + [package]) != 0:
                     failed.append(package)
     installed_now = [p for p in available if p not in failed]
 
     print(paint("\n--- Summary ---", "96;1"))
     print("Already installed : {0}".format(len(already)))
     print("Installed now     : {0}".format(len(installed_now)))
+    if skipped:
+        print("Skipped (platform): {0}".format(", ".join(skipped)))
     if unavailable:
         print("Not available     : {0}".format(", ".join(unavailable)))
     if failed:
-        print(paint("Failed            : {0}".format(", ".join(failed)), "91"))
+        print(paint("Failed            : {0}".format(", ".join(failed)),
+                    "91"))
         print("Check your connection/mirror, then run the tool again.")
         return 1
     print(paint("Setup complete. Happy hacking -- ethically!", "92"))
     print("\nNext steps:")
-    print("  python --version   git --version   node --version")
+    print("  python3 --version   git --version   node --version")
     print("  Run this tool again anytime to add another profile:")
-    print("  python XD-Setup.py --profile advanced")
+    print("  python3 XD-Setup.py --profile advanced")
     return 0
 
 
@@ -518,7 +687,7 @@ def choose_profile_interactively():
 
 def parse_args(argv):
     parser = argparse.ArgumentParser(
-        description="Install basic Termux packages by profile.",
+        description="Install basic Termux/Linux packages by profile.",
     )
     parser.add_argument(
         "-p", "--profile",
@@ -543,7 +712,7 @@ def parse_args(argv):
     parser.add_argument(
         "--no-upgrade",
         action="store_true",
-        help="skip 'pkg update' and 'pkg upgrade' before installing",
+        help="skip the system upgrade before installing",
     )
     parser.add_argument(
         "--with-python2",
@@ -553,12 +722,12 @@ def parse_args(argv):
     parser.add_argument(
         "--storage",
         action="store_true",
-        help="also run termux-setup-storage at the end",
+        help="also run termux-setup-storage at the end (Termux only)",
     )
     parser.add_argument(
         "--force",
         action="store_true",
-        help="run even if this does not look like Termux",
+        help="run even if no supported package manager was detected",
     )
     parser.add_argument(
         "-v", "--version",
@@ -576,15 +745,21 @@ def main(argv=None):
         print_catalogue(args.profile)
         return 0
 
-    if not is_termux() and not args.dry_run and not args.force:
-        print(
-            paint(
-                "\nThis tool is meant to run inside Termux on Android.\n"
-                "Use --list or --dry-run to preview it anywhere else.",
-                "91",
-            )
-        )
-        return 2
+    platform_name, manager = detect_platform()
+    if manager is None:
+        if args.force:
+            manager = "pkg"
+        elif args.dry_run:
+            manager = "apt"
+        else:
+            print(paint(
+                "\nNo supported package manager found. This tool works "
+                "on Termux and on Linux with apt, dnf, pacman, zypper "
+                "or apk.\nUse --list or --dry-run to preview it.",
+                "91"))
+            return 2
+    print(paint("  Platform: {0} ({1})".format(platform_name, manager),
+                "96"))
 
     profile = args.profile
     if profile is None:
@@ -622,17 +797,18 @@ def main(argv=None):
 
     result = install(
         profile,
+        manager,
         dry_run=args.dry_run,
         upgrade=not args.no_upgrade,
         extra=extra,
     )
 
-    if args.storage or (
+    if manager == "pkg" and (args.storage or (
         result == 0
         and not args.dry_run
         and sys.stdin.isatty()
         and confirm("\nSet up shared storage access too?", args.yes)
-    ):
+    )):
         setup_storage(args.dry_run)
 
     return result

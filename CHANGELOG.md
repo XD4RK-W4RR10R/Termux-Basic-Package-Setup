@@ -1,5 +1,21 @@
 # Changelog
 
+## 5.0.0 — 2026-12-02
+
+### Added
+
+- **Linux support.** The tool is no longer Termux-only: it
+  auto-detects Termux or a Linux package manager — apt
+  (Debian/Ubuntu/Kali), dnf (Fedora/RHEL), pacman (Arch/Manjaro),
+  zypper (openSUSE) or apk (Alpine) — translates package names per
+  platform (e.g. `python` → `python3`, `7zip` → `p7zip-full`,
+  `fd` → `fd-find`, `golang` → `go`), skips Termux-only packages
+  (`termux-tools`, `termux-api`, `proot-distro`) on Linux, and uses
+  `sudo` on Linux when not running as root.
+- Verified on Ubuntu 24.04: all 79 mapped `full`-profile packages
+  exist in the apt repositories, and a real install run
+  (`--profile fun`) installed and reported correctly.
+
 ## 4.6.0 — 2026-12-02
 
 ### Changed

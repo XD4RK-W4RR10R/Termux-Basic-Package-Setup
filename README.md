@@ -2,16 +2,23 @@
 
 <img src="XD%20Tools.jpg" width="175" align="right" alt="XD Tools">
 
-**All-in-one basic package setup for Termux.**
+**All-in-one basic package setup for Termux and Linux.**
 
-New Termux users usually have to install dozens of packages one by one
-before they can start programming or learning. This tool does that setup
-in one run, grouped into profiles so you only install what you need.
+New Termux and Linux users usually have to install dozens of packages
+one by one before they can start programming or learning. This tool
+does that setup in one run, grouped into profiles so you only install
+what you need. It auto-detects your platform — Termux, or Linux with
+apt / dnf / pacman / zypper / apk — and translates package names
+automatically (for example `python` → `python3` on Debian/Ubuntu,
+`golang` → `go` on Arch). Termux-only packages are skipped on Linux.
 
 Created by **XD Jibon Mahmud** ([XD4RK-W4RR10R](https://github.com/XD4RK-W4RR10R)).
 
 ## Features
 
+- **Termux + Linux** — auto-detects Termux or your Linux package
+  manager (apt, dnf, pacman, zypper, apk), translates package names,
+  and uses `sudo` on Linux when needed
 - **Profiles** — `basic`, `standard` (recommended), `advanced` and
   `full`, plus single categories such as `network` or `database`
 - **Modern package names** — updated for the current Termux repository
@@ -38,21 +45,34 @@ Created by **XD Jibon Mahmud** ([XD4RK-W4RR10R](https://github.com/XD4RK-W4RR10R
 
 ## Requirements
 
-- Termux installed from
-  [F-Droid](https://f-droid.org/packages/com.termux/) or the official
-  [Termux GitHub releases](https://github.com/termux/termux-app/releases)
-  (the old Play Store build is outdated and its repositories no longer work)
+- Termux (from [F-Droid](https://f-droid.org/packages/com.termux/) or
+  the official [Termux GitHub releases](https://github.com/termux/termux-app/releases);
+  the old Play Store build is outdated) **or** a Linux distribution
+  with apt, dnf, pacman, zypper or apk, plus Python 3 (or Python 2.7)
+  and git
 - An internet connection and enough free storage for the profile you pick
   (`advanced`/`full` are large — over 1 GB with all languages,
   databases and media tools)
 
 ## Install and run
 
+Termux:
+
 ```bash
 pkg update && pkg install git python -y
 git clone https://github.com/XD4RK-W4RR10R/Termux-Basic-Package-Setup.git
 cd Termux-Basic-Package-Setup
 python XD-Setup.py
+```
+
+Linux (Debian/Ubuntu example; use your distro's package manager for
+the first line):
+
+```bash
+sudo apt update && sudo apt install git python3 -y
+git clone https://github.com/XD4RK-W4RR10R/Termux-Basic-Package-Setup.git
+cd Termux-Basic-Package-Setup
+python3 XD-Setup.py
 ```
 
 `python`, `python2` and `python3` all work — use whichever Python
@@ -88,9 +108,9 @@ python XD-Setup.py --with-python2   # also install Python 2.7 (old tools)
 | `-l`, `--list` | List packages and exit |
 | `-n`, `--dry-run` | Show what would run, change nothing |
 | `-y`, `--yes` | Do not ask for confirmation |
-| `--no-upgrade` | Skip `pkg update` / `pkg upgrade` first |
+| `--no-upgrade` | Skip the system upgrade first |
 | `--with-python2` | Also install Python 2.7 (end-of-life; old tools only) |
-| `--storage` | Run `termux-setup-storage` at the end |
+| `--storage` | Run `termux-setup-storage` at the end (Termux only) |
 | `-v`, `--version` | Show the tool version |
 
 ## What gets installed
