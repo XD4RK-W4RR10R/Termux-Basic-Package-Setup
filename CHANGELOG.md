@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.2.0 — 2026-12-02
+
+### Added
+
+- **Back button** on every sub-menu: after opening List, a profile
+  screen, or finishing an install, `[B] Back to main menu` returns
+  to the main menu (on a fresh page) instead of leaving the tool.
+  `[0] Exit` is unchanged.
+
 ## 5.1.0 — 2026-12-02
 
 ### Changed

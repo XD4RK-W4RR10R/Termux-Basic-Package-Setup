@@ -82,7 +82,8 @@ python3 XD-Setup.py
 version you already have installed.
 
 Then choose a profile from the menu. `Standard` is the recommended
-starting point for most users.
+starting point for most users. Every sub-screen has a **[B] Back**
+option that returns to the main menu; **[0] Exit** leaves the tool.
 
 ### Single command
 

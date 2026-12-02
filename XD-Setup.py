@@ -34,7 +34,7 @@ try:
 except NameError:
     pass  # Python 3
 
-VERSION = "5.1.0"
+VERSION = "5.2.0"
 
 # ---------------------------------------------------------------------------
 # Package catalogue
@@ -674,7 +674,7 @@ def choose_profile_interactively():
         "  [3] Advanced  - standard + dev/media/Android tools + network\n"
         "  [4] Full      - everything, including databases and fun tools\n"
         "  [5] Network   - network/security tools only\n"
-        "  [6] List      - show all packages and exit\n"
+        "  [6] List      - show all packages\n"
         "  [0] Exit\n"
     )
     try:
@@ -691,6 +691,50 @@ def choose_profile_interactively():
         "6": "list",
         "0": None,
     }.get(choice, "invalid")
+
+
+def back_or_exit():
+    """Sub-menu footer: [B] Back to main menu, [0] Exit.
+
+    Returns True to go back to the main menu, False to exit.
+    """
+    while True:
+        try:
+            choice = input(
+                "\n  [B] Back to main menu    [0] Exit\n"
+                "Enter your choice [B]: ").strip().lower() or "b"
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return False
+        if choice in ("b", "back"):
+            return True
+        if choice == "0":
+            return False
+        print(paint("Invalid choice.", "91"))
+
+
+def profile_action(profile):
+    """Profile screen footer: install, back, or exit.
+
+    Returns "install", "back" or "exit".
+    """
+    while True:
+        try:
+            choice = input(
+                "\n  [Y] Install '{0}' profile    "
+                "[B] Back to main menu    [0] Exit\n"
+                "Enter your choice [Y]: ".format(profile)
+            ).strip().lower() or "y"
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return "exit"
+        if choice in ("y", "yes"):
+            return "install"
+        if choice in ("b", "back", "n", "no"):
+            return "back"
+        if choice == "0":
+            return "exit"
+        print(paint("Invalid choice.", "91"))
 
 
 # ---------------------------------------------------------------------------
@@ -780,22 +824,6 @@ def main(argv=None):
     print(paint("  Platform: {0} ({1})".format(platform_name, manager),
                 "96"))
 
-    profile = args.profile
-    if profile is None:
-        if not sys.stdin.isatty():
-            profile = "standard"
-        else:
-            profile = choose_profile_interactively()
-            if profile is None:
-                print("Cancelled.")
-                return 0
-            if profile == "list":
-                print_catalogue()
-                return 0
-            if profile == "invalid":
-                print(paint("Invalid choice.", "91"))
-                return 2
-
     extra = ["python2"] if args.with_python2 else []
     if extra:
         print(paint(
@@ -803,34 +831,76 @@ def main(argv=None):
             "fixes.\nIt will be installed only because --with-python2 "
             "was given.", "93"))
 
-    print("\nProfile '{0}': {1} packages ({2})".format(
-        profile, len(packages_for(profile, extra)),
-        ", ".join(PROFILES[profile])))
-    print("Use --list to see every package name.")
-    if extra:
-        print("  extra: python2")
-    if not args.dry_run and not confirm(
-            "\nInstall the '{0}' profile?".format(profile), args.yes):
-        print("Cancelled.")
-        return 0
+    def run_profile(profile):
+        result = install(
+            profile,
+            manager,
+            dry_run=args.dry_run,
+            upgrade=not args.no_upgrade,
+            extra=extra,
+        )
+        if manager == "pkg" and (args.storage or (
+            result == 0
+            and not args.dry_run
+            and sys.stdin.isatty()
+            and confirm("\nSet up shared storage access too?", args.yes)
+        )):
+            setup_storage(args.dry_run)
+        return result
 
-    result = install(
-        profile,
-        manager,
-        dry_run=args.dry_run,
-        upgrade=not args.no_upgrade,
-        extra=extra,
-    )
+    # Non-interactive: profile given on the command line, or no tty.
+    if args.profile is not None or not sys.stdin.isatty():
+        profile = args.profile or "standard"
+        print("\nProfile '{0}': {1} packages ({2})".format(
+            profile, len(packages_for(profile, extra)),
+            ", ".join(PROFILES[profile])))
+        print("Use --list to see every package name.")
+        if extra:
+            print("  extra: python2")
+        if not args.dry_run and not confirm(
+                "\nInstall the '{0}' profile?".format(profile), args.yes):
+            print("Cancelled.")
+            return 0
+        return run_profile(profile)
 
-    if manager == "pkg" and (args.storage or (
-        result == 0
-        and not args.dry_run
-        and sys.stdin.isatty()
-        and confirm("\nSet up shared storage access too?", args.yes)
-    )):
-        setup_storage(args.dry_run)
-
-    return result
+    # Interactive main menu. Every sub-screen has a Back option that
+    # returns here; [0] Exit leaves the tool.
+    while True:
+        profile = choose_profile_interactively()
+        if profile is None:
+            print("Cancelled.")
+            return 0
+        if profile == "invalid":
+            print(paint("Invalid choice.", "91"))
+            continue
+        if profile == "list":
+            print_catalogue()
+            if not back_or_exit():
+                return 0
+        else:
+            print("\nProfile '{0}': {1} packages ({2})".format(
+                profile, len(packages_for(profile, extra)),
+                ", ".join(PROFILES[profile])))
+            print("Use --list to see every package name.")
+            if extra:
+                print("  extra: python2")
+            if args.yes:
+                action = "install"
+            else:
+                action = profile_action(profile)
+            if action == "exit":
+                print("Cancelled.")
+                return 0
+            if action == "install":
+                run_profile(profile)
+                if not back_or_exit():
+                    return 0
+        # Back to the main menu on a fresh page.
+        if not args.no_clear:
+            clear_screen()
+        banner()
+        print(paint("  Platform: {0} ({1})".format(platform_name, manager),
+                    "96"))
 
 
 if __name__ == "__main__":
