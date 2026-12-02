@@ -28,7 +28,7 @@ try:
 except NameError:
     pass  # Python 3
 
-VERSION = "4.2.0"
+VERSION = "4.3.0"
 
 # ---------------------------------------------------------------------------
 # Package catalogue
@@ -179,12 +179,49 @@ def paint(text, code):
     return text
 
 
+# Stylish ASCII banner for the author's GitHub username.
+BANNER = [
+    r"#   # ####      # ####  #   #       #   #     # ####  ####    #    ###  #### ",
+    r" # #  #   #    ## #   # #  #        #   #    ## #   # #   #  ##   #  ## #   #",
+    r"  #   #   #   # # ####  ###   ##### # # #   # # ####  ####    #   # # # #### ",
+    r" # #  #   # ##### #  #  #  #        ## ## ##### #  #  #  #    #   ##  # #  # ",
+    r"#   # ####      # #   # #   #       #   #     # #   # #   # #####  ###  #   #",
+]
+
+# Author details exactly as given on the GitHub profile
+# (github.com/XD4RK-W4RR10R, checked 2026-12-02).
+AUTHOR_DETAILS = [
+    ("Author", "XD Jibon Mahmud (XD4RK-W4RR10R)"),
+    ("Company", "XDark Warrior"),
+    ("Website", "https://xdark-warrior.github.io"),
+    ("GitHub", "https://github.com/XD4RK-W4RR10R"),
+    ("Twitter", "@xdark_warrior"),
+    ("Location", "International"),
+    ("Hireable", "Yes"),
+    ("Bio", "\"We are Anonymous. We are Legion. We do not forgive."),
+    ("", "We do not forget. Expect us\""),
+    ("GitHub stats", "12 public repos | 13 followers | 8 following"),
+    ("Joined GitHub", "2023-04-08"),
+]
+
+
 def banner():
-    print(paint("=" * 56, "96"))
-    print(paint("  Termux Basic Package Setup", "96;1"))
-    print("  Version {0}  |  Created by XD Jibon Mahmud".format(VERSION))
+    width = max(len(line) for line in BANNER)
+    print(paint("v{0}".format(VERSION).rjust(width), "93"))
+    colours = ["95;1", "96;1", "92;1", "96;1", "95;1"]
+    for line, colour in zip(BANNER, colours):
+        print(paint(line, colour))
+    print(paint("=" * width, "96"))
+    print(paint("  Termux Basic Package Setup".ljust(width - 8)
+                + "v{0}".format(VERSION), "96;1"))
+    print(paint("-" * width, "96"))
+    for label, value in AUTHOR_DETAILS:
+        if label:
+            print("  {0:<14}: {1}".format(label, value))
+        else:
+            print("  {0:<14}  {1}".format("", value))
+    print(paint("=" * width, "96"))
     print("  Running on Python {0}".format(sys.version.split()[0]))
-    print(paint("=" * 56, "96"))
 
 
 def is_termux():

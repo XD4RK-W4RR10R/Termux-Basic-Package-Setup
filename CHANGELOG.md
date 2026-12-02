@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.3.0 — 2026-12-02
+
+### Added
+
+- Stylish ASCII banner with the author's GitHub username
+  `XD4RK-W4RR10R`, the tool version in small text at the side, and
+  the author's full GitHub profile details below the banner
+  (name, company, website, GitHub, Twitter, location, hireable,
+  bio, public repos/followers/following, joined date).
+
 ## 4.2.0 — 2026-12-02
 
 Basic and advanced coverage audit: the basic/standard profiles were
