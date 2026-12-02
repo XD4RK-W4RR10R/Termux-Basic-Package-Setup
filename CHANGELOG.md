@@ -1,5 +1,14 @@
 # Changelog
 
+## 4.3.1 — 2026-12-02
+
+### Changed
+
+- Banner is now fully **colorized**: a 256-colour rainbow gradient
+  across the `XD4RK-W4RR10R` ASCII art, borders and title, with
+  coloured author-detail labels and values. Colours turn off
+  automatically when output is not a terminal or `NO_COLOR` is set.
+
 ## 4.3.0 — 2026-12-02
 
 ### Added

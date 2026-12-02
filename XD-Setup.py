@@ -28,7 +28,7 @@ try:
 except NameError:
     pass  # Python 3
 
-VERSION = "4.3.0"
+VERSION = "4.3.1"
 
 # ---------------------------------------------------------------------------
 # Package catalogue
@@ -205,23 +205,50 @@ AUTHOR_DETAILS = [
 ]
 
 
+# 256-colour gradient palette: red -> orange -> yellow -> green ->
+# cyan -> blue -> magenta, spread across the banner width.
+GRADIENT = [196, 202, 208, 214, 220, 226, 190, 154, 118, 82, 46,
+            47, 48, 49, 50, 51, 45, 39, 33, 27, 21, 57, 93, 129,
+            165, 201]
+
+
+def colorize(line, width):
+    """Paint every visible character with a left-to-right gradient."""
+    if not use_colour():
+        return line
+    painted = []
+    for index, char in enumerate(line):
+        if char == " ":
+            painted.append(char)
+        else:
+            colour = GRADIENT[min(len(GRADIENT) - 1,
+                                   index * len(GRADIENT) // max(1, width))]
+            painted.append("\033[1;38;5;{0}m{1}\033[0m".format(colour, char))
+    return "".join(painted)
+
+
 def banner():
     width = max(len(line) for line in BANNER)
-    print(paint("v{0}".format(VERSION).rjust(width), "93"))
-    colours = ["95;1", "96;1", "92;1", "96;1", "95;1"]
-    for line, colour in zip(BANNER, colours):
-        print(paint(line, colour))
-    print(paint("=" * width, "96"))
-    print(paint("  Termux Basic Package Setup".ljust(width - 8)
-                + "v{0}".format(VERSION), "96;1"))
-    print(paint("-" * width, "96"))
+    print(paint("v{0}".format(VERSION).rjust(width), "93;1"))
+    for line in BANNER:
+        print(colorize(line, width))
+    print(colorize("=" * width, width))
+    title = "  Termux Basic Package Setup".ljust(width - 8) \
+        + "v{0}".format(VERSION)
+    print(colorize(title, width))
+    print(colorize("-" * width, width))
     for label, value in AUTHOR_DETAILS:
         if label:
-            print("  {0:<14}: {1}".format(label, value))
+            print("  {0} {1} {2}".format(
+                paint("{0:<14}".format(label), "96;1"),
+                paint(":", "95;1"),
+                paint(value, "92;1")))
         else:
-            print("  {0:<14}  {1}".format("", value))
-    print(paint("=" * width, "96"))
-    print("  Running on Python {0}".format(sys.version.split()[0]))
+            print("  {0}   {1}".format(
+                " " * 14, paint(value, "92;1")))
+    print(colorize("=" * width, width))
+    print(paint("  Running on Python {0}".format(
+        sys.version.split()[0]), "93"))
 
 
 def is_termux():
