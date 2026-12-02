@@ -30,9 +30,10 @@ Created by **XD Jibon Mahmud** ([XD4RK-W4RR10R](https://github.com/XD4RK-W4RR10R
 - **Readable source** — plain Python, no obfuscation; read it before you
   run it
 - **Dry-run mode** — preview exactly what would happen first
-- **Author banner** — the author's GitHub profile photo rendered as
-  colour terminal pixels in a gradient box, with the
-  `XD4RK-W4RR10R` username, tool version and GitHub profile details
+- **Compact mobile banner** — shown first when the tool runs: the
+  author's GitHub profile photo as colour terminal pixels on one
+  side, username, version and profile info on the other side, in a
+  60-column gradient box; the menu / install process follows below
 
 ## Requirements
 

@@ -29,7 +29,7 @@ try:
 except NameError:
     pass  # Python 3
 
-VERSION = "4.4.0"
+VERSION = "4.5.0"
 
 # ---------------------------------------------------------------------------
 # Package catalogue
@@ -181,48 +181,34 @@ def paint(text, code):
 
 
 # Author's GitHub profile photo, converted to terminal pixels
-# (32x34, ANSI-256 colour indices, base64-encoded).
-AVATAR_WIDTH = 32
-AVATAR_HEIGHT = 34
+# (24x24, ANSI-256 colour indices, base64-encoded).
+AVATAR_WIDTH = 24
+AVATAR_HEIGHT = 24
 AVATAR_DATA = (
+    "EBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBA7EBDoEBAQEBAQEBAQ"
+    "EBAQEBAQEBD5/+fn5+f/+ekQEBAQEBAQEBAQEBAQEJGXO5H+/5E7kfAQEBAQEBAQ"
+    "EBAQEBAQEJG8+5G8vJG8vDsQEBAQEBAQEBAQEBAQEJHnZmbn55E7vJEQEBAQEBAQ"
+    "EBAQEBAQEJHnvP7n5/+855EQEBAQEBAQEBAQEBAQEDu85+fn5+fn4DsQEBAQEBAQ"
+    "EBAQEBAQEBCRZvtmO2aRZu0QEBAQEBAQEBAQEBAQEBCR52ZmvGZmvOoQEBAQEBAQ"
+    "EBAQEBAQEBAQ+ufnO+fnOxAQEBAQEBAQEBAQEBAQEBAQEDv+Zrw7EBAQEBAQEBAQ"
+    "EBAQEBAQEBAQ6BDp6+kQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ"
+    "EBAQEBAQEBDpEBA7kTsQEBAQEBAQEBAQEBAQEBAQO7y8Zmbg4OeREBAQEBAQEBAQ"
+    "EBAQEBDz55Gu2afLy9LnvO8QEBAQEBAQEBAQ6ZHnvJinysrKxMu85+e8OxAQEBAQ"
+    "EBAQ7ufn5+eKoMTExObn5+fnvOgQEBAQEBAQ6Pvn5+fntcvErZGRZma8ZhAQEBAQ"
+    "EBAQEOnt7hAQEGZfEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ"
     "EBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ"
-    "EBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEOo7Zjs7OzvqEBAQEBAQEBAQEBAQ"
-    "EBAQEBAQEBAQEDv75+fn5+fn5+f7OxAQEBAQEBAQEBAQEBAQEBAQEBAQ5+e8vOfn"
-    "5+e8kbyREBAQEBAQEBAQEBAQEBAQEBAQEDu8OxA7O7y8Zjs7O2wQEBAQEBAQEBAQ"
-    "EBAQEBAQEBAQO7y85+e8vLyR5+fnkRAQEBAQEBAQEBAQEBAQEBAQEBA75+eRO7zn"
-    "5+c7O7y8OxAQEBAQEBAQEBAQEBAQEBAQEDvn52aRvOfnvJFmvOc7EBAQEBAQEBAQ"
-    "EBAQEBAQEBAQO+fn5+fn5+fn5+fn5zsQEBAQEBAQEBAQEBAQEBAQEBAQkefn5+fn"
-    "5+fn/+eREBAQEBAQEBAQEBAQEBAQEBAQEBA7vJHn55FmZufnZmYQEBAQEBAQEBAQ"
-    "EBAQEBAQEBAQEDvnZmZmEGY7ZjuR9BAQEBAQEBAQEBAQEBAQEBAQEBAQ6bznkWaR"
-    "57xmkec7EBAQEBAQEBAQEBAQEBAQEBAQEBAQO//n5+c7vOfnkekQEBAQEBAQEBAQ"
-    "EBAQEBAQEBAQEBAQ7Lzn5zu855EQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEGbn"
-    "ZvyQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEOvs6xAQEBAQEBAQEBAQEBAQ"
-    "EBAQEBAQEBAQEBAQ6eroEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ6RAQ"
-    "EBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEGa89OgQEBAQEBAQEBAQEBAQ"
-    "EBAQEBAQEBAQ7fiROxCR5+DnvDsQEBAQEBAQEBAQEBAQEBAQEBAQEGbn57y8irW1"
-    "ta7n52YQEBAQEBAQEBAQEBAQEBAQEOmR57xfrtjLpsvLy+Dn55HqEBAQEBAQEBAQ"
-    "EBAQEBAQ/Oe8vJHLy8rKxMTErufn5+eROxAQEBAQEBAQEBAQ6bzn57znvHzExMrK"
-    "xMq8vOfn5+e8EBAQEBAQEBAQEBDp/+fn5+fniqDEysTE4Ofn5+fn5+c7EBAQEBAQ"
-    "EBAQEBD25+fn5+fn58vExMu8vPyRkLy8vBAQEBAQEBAQEBAQEOj09viQOzs7ka6g"
-    "XxAQEBAQEDsQEBAQEBAQEBAQEBAQEBAQEBAQEBAQOxAQEBAQEBAQEBAQEBAQEBAQ"
-    "EBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ"
-    "EBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ"
-    "EBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBA="
 )
 
 # Author details exactly as given on the GitHub profile
 # (github.com/XD4RK-W4RR10R, checked 2026-12-02).
 AUTHOR_DETAILS = [
-    ("Author", "XD Jibon Mahmud (XD4RK-W4RR10R)"),
+    ("Author", "XD Jibon Mahmud"),
     ("Company", "XDark Warrior"),
-    ("Website", "https://xdark-warrior.github.io"),
-    ("GitHub", "https://github.com/XD4RK-W4RR10R"),
     ("Twitter", "@xdark_warrior"),
     ("Location", "International"),
     ("Hireable", "Yes"),
-    ("Bio", "\"We are Anonymous. We are Legion."),
-    ("", "We do not forgive. We do not forget."),
-    ("", "Expect us\""),
+    ("Website", "xdark-warrior.github.io"),
+    ("GitHub", "github.com/XD4RK-W4RR10R"),
 ]
 
 
@@ -288,42 +274,50 @@ def avatar_lines():
 
 
 def banner():
-    width = 64
-    inner = width - 2
+    """Compact mobile banner: photo on one side, info on the other.
 
-    def boxed(content, visible_width):
-        pad = inner - visible_width
-        left = pad // 2
-        right = pad - left
-        return (colorize("\u2551", width) + " " * left + content
-                + " " * right + colorize("\u2551", width))
+    Shown first when the tool runs; the menu / install process
+    follows below it.
+    """
+    width = 60
+    inner = width - 2
+    right_width = inner - AVATAR_WIDTH - 3
+
+    def info_line(label, value):
+        return "{0}{1} {2}".format(
+            paint("{0:<9}".format(label), "96;1"),
+            paint(":", "95;1"),
+            paint(value, "92;1"))
+
+    name = " ".join("XD4RK-W4RR10R")
+    right = [
+        (colorize(name, len(name)), len(name)),
+        (colorize("Termux Basic Package Setup", 26), 26),
+        (paint("Version v{0}".format(VERSION), "93;1"),
+         len("Version v{0}".format(VERSION))),
+        ("", 0),
+    ]
+    for label, value in AUTHOR_DETAILS[:5]:
+        right.append((info_line(label, value),
+                      9 + 2 + len(value)))
 
     write_line(colorize("\u2554" + "\u2550" * inner + "\u2557", width))
-    for line in avatar_lines():
-        write_line(boxed(line, AVATAR_WIDTH))
-    write_line(boxed("", 0))
-    name = " ".join("XD4RK-W4RR10R")
-    write_line(boxed(colorize(name, len(name)), len(name)))
-    title = "Termux Basic Package Setup"
-    version = "v{0}".format(VERSION)
-    gap = inner - len(title) - len(version) - 4
-    write_line(colorize("\u2551", width) + "  "
-               + colorize(title, len(title)) + " " * gap
-               + paint(version, "93;1") + "  "
-               + colorize("\u2551", width))
-    write_line(colorize("\u2560" + "\u2550" * inner + "\u2563", width))
-    for label, value in AUTHOR_DETAILS:
-        if label:
-            text = "  {0} {1} {2}".format(
-                paint("{0:<10}".format(label), "96;1"),
-                paint(":", "95;1"),
-                paint(value, "92;1"))
-            visible = 2 + 10 + 3 + len(value)
+    avatar = avatar_lines()
+    rows = max(len(avatar), len(right))
+    for index in range(rows):
+        left = avatar[index] if index < len(avatar) else " " * AVATAR_WIDTH
+        if index < len(right):
+            text, visible = right[index]
         else:
-            text = "  {0}   {1}".format(" " * 10, paint(value, "92;1"))
-            visible = 2 + 10 + 3 + len(value)
-        write_line(colorize("\u2551", width) + text
-                   + " " * (inner - visible)
+            text, visible = "", 0
+        write_line(colorize("\u2551", width) + " " + left + "  " + text
+                   + " " * (right_width - visible)
+                   + colorize("\u2551", width))
+    for label, value in AUTHOR_DETAILS[5:]:
+        text = info_line(label, value)
+        visible = 9 + 2 + len(value)
+        write_line(colorize("\u2551", width) + "  " + text
+                   + " " * (inner - 2 - visible)
                    + colorize("\u2551", width))
     write_line(colorize("\u255a" + "\u2550" * inner + "\u255d", width))
     print(paint("  Running on Python {0}".format(
@@ -474,6 +468,10 @@ def install(profile, dry_run=False, upgrade=True, extra=None):
         print("Check your connection/mirror, then run the tool again.")
         return 1
     print(paint("Setup complete. Happy hacking -- ethically!", "92"))
+    print("\nNext steps:")
+    print("  python --version   git --version   node --version")
+    print("  Run this tool again anytime to add another profile:")
+    print("  python XD-Setup.py --profile advanced")
     return 0
 
 
@@ -609,7 +607,10 @@ def main(argv=None):
             "fixes.\nIt will be installed only because --with-python2 "
             "was given.", "93"))
 
-    print_catalogue(profile)
+    print("\nProfile '{0}': {1} packages ({2})".format(
+        profile, len(packages_for(profile, extra)),
+        ", ".join(PROFILES[profile])))
+    print("Use --list to see every package name.")
     if extra:
         print("  extra: python2")
     if not args.dry_run and not confirm(

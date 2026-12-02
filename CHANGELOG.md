@@ -1,5 +1,18 @@
 # Changelog
 
+## 4.5.0 — 2026-12-02
+
+### Changed
+
+- Bio removed from the banner.
+- Banner is now compact for mobile displays: profile photo on one
+  side, info on the other side, 60 columns wide and much shorter.
+  It shows first when the tool runs, with the menu / install
+  process below it.
+- Profile runs show a short summary instead of the full package
+  catalogue (use `--list` for every package name), and a
+  successful install ends with next-step commands.
+
 ## 4.4.0 — 2026-12-02
 
 ### Changed
