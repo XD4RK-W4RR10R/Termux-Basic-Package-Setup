@@ -37,6 +37,9 @@ Created by **XD Jibon Mahmud** ([XD4RK-W4RR10R](https://github.com/XD4RK-W4RR10R
 - **Readable source** — plain Python, no obfuscation; read it before you
   run it
 - **Dry-run mode** — preview exactly what would happen first
+- **Fresh-page start** — the screen is cleared when the tool
+  starts, so the banner opens on a clean page with nothing above
+  it (`--no-clear` keeps the old output)
 - **Compact mobile banner** — shown first when the tool runs: the
   author's GitHub profile photo as colour terminal pixels on one
   side, the tool name, version and profile info on the other side,
@@ -111,6 +114,7 @@ python XD-Setup.py --with-python2   # also install Python 2.7 (old tools)
 | `--no-upgrade` | Skip the system upgrade first |
 | `--with-python2` | Also install Python 2.7 (end-of-life; old tools only) |
 | `--storage` | Run `termux-setup-storage` at the end (Termux only) |
+| `--no-clear` | Do not clear the screen before the banner |
 | `-v`, `--version` | Show the tool version |
 
 ## What gets installed

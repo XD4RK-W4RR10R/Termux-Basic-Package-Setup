@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.1.0 — 2026-12-02
+
+### Changed
+
+- The tool now opens on a fresh page: the terminal (including
+  scrollback) is cleared before the banner, so the git clone /
+  package install output above it is no longer shown. Use
+  `--no-clear` to keep the previous output.
+
 ## 5.0.0 — 2026-12-02
 
 ### Added

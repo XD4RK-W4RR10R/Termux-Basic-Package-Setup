@@ -34,7 +34,7 @@ try:
 except NameError:
     pass  # Python 3
 
-VERSION = "5.0.0"
+VERSION = "5.1.0"
 
 # ---------------------------------------------------------------------------
 # Package catalogue
@@ -276,6 +276,18 @@ def avatar_lines():
                 cells.append("\u2588" if top not in (16, 232) else " ")
         lines.append("".join(cells))
     return lines
+
+
+def clear_screen():
+    """Open on a fresh page: hide everything above the banner.
+
+    Clears the terminal and its scrollback so earlier output (the
+    git clone / pkg install lines) is no longer shown. Only when
+    output is a real terminal; redirected output is left alone.
+    """
+    if sys.stdout.isatty():
+        sys.stdout.write("\033[3J\033[2J\033[H")
+        sys.stdout.flush()
 
 
 def banner():
@@ -730,6 +742,11 @@ def parse_args(argv):
         help="run even if no supported package manager was detected",
     )
     parser.add_argument(
+        "--no-clear",
+        action="store_true",
+        help="do not clear the screen before showing the banner",
+    )
+    parser.add_argument(
         "-v", "--version",
         action="version",
         version="%(prog)s {0}".format(VERSION),
@@ -739,6 +756,8 @@ def parse_args(argv):
 
 def main(argv=None):
     args = parse_args(sys.argv[1:] if argv is None else argv)
+    if not args.no_clear:
+        clear_screen()
     banner()
 
     if args.list:
