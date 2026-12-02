@@ -12,10 +12,10 @@ Created by **XD Jibon Mahmud** ([XD4RK-W4RR10R](https://github.com/XD4RK-W4RR10R
 
 ## Features
 
-- **Profiles** — `basic`, `standard` (recommended) and `full`, plus
-  single categories such as `network` or `languages`
+- **Profiles** — `basic`, `standard` (recommended), `advanced` and
+  `full`, plus single categories such as `network` or `database`
 - **Modern package names** — updated for the current Termux repository
-  (`openjdk-21` instead of the old `java`, `7zip` instead of `unrar`,
+  (`openjdk-25` instead of the old `java`, `7zip` instead of `unrar`,
   no end-of-life Python 2, no duplicate packages)
 - **Safe to re-run** — already-installed packages are skipped
 - **Resilient** — a package that is unavailable or fails to install is
@@ -38,7 +38,8 @@ Created by **XD Jibon Mahmud** ([XD4RK-W4RR10R](https://github.com/XD4RK-W4RR10R
   [Termux GitHub releases](https://github.com/termux/termux-app/releases)
   (the old Play Store build is outdated and its repositories no longer work)
 - An internet connection and enough free storage for the profile you pick
-  (`full` is large — several hundred MB with all languages)
+  (`advanced`/`full` are large — over 1 GB with all languages,
+  databases and media tools)
 
 ## Install and run
 
@@ -67,7 +68,8 @@ pkg install git python -y && rm -rf Termux-Basic-Package-Setup && git clone http
 python XD-Setup.py                    # interactive menu
 python XD-Setup.py --profile basic    # core tools only
 python XD-Setup.py --profile standard # core + programming languages
-python XD-Setup.py --profile full     # everything
+python XD-Setup.py --profile advanced # standard + dev/media/Android tools
+python XD-Setup.py --profile full     # everything, incl. databases
 python XD-Setup.py --profile network  # network tools only
 python XD-Setup.py --list             # show packages, install nothing
 python XD-Setup.py --dry-run          # preview commands, install nothing
@@ -90,13 +92,16 @@ python XD-Setup.py --with-python2   # also install Python 2.7 (old tools)
 
 | Category | Packages |
 | --- | --- |
-| **core** | bash, coreutils, curl, wget, git, nano, vim, zip, unzip, tar, 7zip, openssl, openssh, gnupg, jq, tree, file, termux-tools |
+| **core** | bash, coreutils, curl, wget, git, nano, vim, zip, unzip, tar, 7zip, openssl, openssh, gnupg, jq, tree, file, less, termux-tools |
 | **languages** | python (latest Python 3), python-pip, nodejs (latest), php, ruby, perl, golang, openjdk-25, clang, make, cmake, pkg-config |
-| **network** | nmap, hydra, dnsutils, net-tools, iproute2, tor, w3m, bmon, whois |
+| **network** | nmap, hydra, dnsutils, net-tools, iproute2, tor, w3m, bmon, whois, socat, netcat-openbsd |
+| **devtools** | neovim, zsh, gh, ripgrep, fd, fzf, bat, eza, rsync, ncdu, build-essential, gdb, binutils, ninja, autoconf, automake, libtool, rust, lua54, kotlin, gradle, android-tools, ffmpeg, imagemagick |
+| **database** | libsqlite (SQLite), mariadb, postgresql, redis |
 | **utilities** | fish, proot, proot-distro, termux-api, tmux, htop, wcalc, bc |
 | **fun** | figlet, cowsay, toilet, cmatrix |
 
 Profiles: `basic` = core · `standard` = core + languages ·
+`advanced` = standard + devtools + network + utilities ·
 `full` = all categories.
 
 > Note: `termux-api` also needs the Termux:API Android app to do anything.

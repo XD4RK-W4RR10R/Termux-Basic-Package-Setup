@@ -28,7 +28,7 @@ try:
 except NameError:
     pass  # Python 3
 
-VERSION = "4.1.0"
+VERSION = "4.2.0"
 
 # ---------------------------------------------------------------------------
 # Package catalogue
@@ -73,6 +73,7 @@ CATEGORIES = OrderedDict([
         "jq",
         "tree",
         "file",
+        "less",
         "termux-tools",
     ]),
     ("languages", [
@@ -99,6 +100,8 @@ CATEGORIES = OrderedDict([
         "w3m",
         "bmon",
         "whois",
+        "socat",
+        "netcat-openbsd",
     ]),
     ("utilities", [
         "fish",
@@ -109,6 +112,38 @@ CATEGORIES = OrderedDict([
         "htop",
         "wcalc",
         "bc",
+    ]),
+    ("devtools", [
+        "neovim",
+        "zsh",
+        "gh",
+        "ripgrep",
+        "fd",
+        "fzf",
+        "bat",
+        "eza",
+        "rsync",
+        "ncdu",
+        "build-essential",
+        "gdb",
+        "binutils",
+        "ninja",
+        "autoconf",
+        "automake",
+        "libtool",
+        "rust",
+        "lua54",
+        "kotlin",
+        "gradle",
+        "android-tools",
+        "ffmpeg",
+        "imagemagick",
+    ]),
+    ("database", [
+        "libsqlite",
+        "mariadb",
+        "postgresql",
+        "redis",
     ]),
     ("fun", [
         "figlet",
@@ -121,7 +156,9 @@ CATEGORIES = OrderedDict([
 PROFILES = OrderedDict([
     ("basic", ["core"]),
     ("standard", ["core", "languages"]),
-    ("full", ["core", "languages", "network", "utilities", "fun"]),
+    ("advanced", ["core", "languages", "devtools", "network", "utilities"]),
+    ("full", ["core", "languages", "devtools", "database",
+              "network", "utilities", "fun"]),
 ])
 # A single category can also be selected as its own profile.
 for _category in CATEGORIES:
@@ -243,7 +280,7 @@ def confirm(question, assume_yes):
 # ---------------------------------------------------------------------------
 
 def print_catalogue(profile=None):
-    profiles = [profile] if profile else ["basic", "standard", "full"]
+    profiles = [profile] if profile else ["basic", "standard", "advanced", "full"]
     for name in profiles:
         packages = packages_for(name)
         print("\n{0} ({1} packages):".format(name, len(packages)))
@@ -310,9 +347,10 @@ def choose_profile_interactively():
         "\nWhat do you want to install?\n"
         "  [1] Basic     - core tools only\n"
         "  [2] Standard  - core + programming languages (recommended)\n"
-        "  [3] Full      - everything, including network tools\n"
-        "  [4] Network   - network/security tools only\n"
-        "  [5] List      - show all packages and exit\n"
+        "  [3] Advanced  - standard + dev/media/Android tools + network\n"
+        "  [4] Full      - everything, including databases and fun tools\n"
+        "  [5] Network   - network/security tools only\n"
+        "  [6] List      - show all packages and exit\n"
         "  [0] Exit\n"
     )
     try:
@@ -323,9 +361,10 @@ def choose_profile_interactively():
     return {
         "1": "basic",
         "2": "standard",
-        "3": "full",
-        "4": "network",
-        "5": "list",
+        "3": "advanced",
+        "4": "full",
+        "5": "network",
+        "6": "list",
         "0": None,
     }.get(choice, "invalid")
 

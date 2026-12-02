@@ -1,5 +1,22 @@
 # Changelog
 
+## 4.2.0 — 2026-12-02
+
+Basic and advanced coverage audit: the basic/standard profiles were
+already complete for everyday use, but several advanced tools were
+missing. All package names below were verified against the current
+Termux main repository.
+
+### Added
+
+- New `advanced` profile and `devtools` category: neovim, zsh, gh (GitHub CLI),
+  ripgrep, fd, fzf, bat, eza, rsync, ncdu, build-essential, gdb,
+  binutils, ninja, autoconf, automake, libtool, rust, lua54, kotlin,
+  gradle, android-tools, ffmpeg, imagemagick
+- New `database` category: libsqlite (SQLite), mariadb, postgresql,
+  redis (included in `full`, or install with `--profile database`)
+- `less` added to core; `socat` and `netcat-openbsd` added to network
+
 ## 4.1.0 — 2026-12-02
 
 ### Added
