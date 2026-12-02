@@ -30,9 +30,9 @@ Created by **XD Jibon Mahmud** ([XD4RK-W4RR10R](https://github.com/XD4RK-W4RR10R
 - **Readable source** — plain Python, no obfuscation; read it before you
   run it
 - **Dry-run mode** — preview exactly what would happen first
-- **Author banner** — colorized gradient `XD4RK-W4RR10R` ASCII banner
-  with the
-  author's GitHub profile details and the tool version
+- **Author banner** — the author's GitHub profile photo rendered as
+  colour terminal pixels in a gradient box, with the
+  `XD4RK-W4RR10R` username, tool version and GitHub profile details
 
 ## Requirements
 

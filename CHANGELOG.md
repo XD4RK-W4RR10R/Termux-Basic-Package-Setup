@@ -1,5 +1,16 @@
 # Changelog
 
+## 4.4.0 — 2026-12-02
+
+### Changed
+
+- Banner redesigned: the author's **GitHub profile photo** is now
+  rendered as colour half-block terminal pixels inside a rainbow
+  gradient box, with the spaced `XD4RK-W4RR10R` username, the tool
+  version at the side, and the author details below.
+- Removed the last two author-detail lines (GitHub stats and
+  joined date) as requested.
+
 ## 4.3.1 — 2026-12-02
 
 ### Changed

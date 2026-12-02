@@ -18,6 +18,7 @@ with `python`, `python2` or `python3`, whichever is installed.
 from __future__ import print_function
 
 import argparse
+import base64
 import os
 import subprocess
 import sys
@@ -28,7 +29,7 @@ try:
 except NameError:
     pass  # Python 3
 
-VERSION = "4.3.1"
+VERSION = "4.4.0"
 
 # ---------------------------------------------------------------------------
 # Package catalogue
@@ -179,14 +180,35 @@ def paint(text, code):
     return text
 
 
-# Stylish ASCII banner for the author's GitHub username.
-BANNER = [
-    r"#   # ####      # ####  #   #       #   #     # ####  ####    #    ###  #### ",
-    r" # #  #   #    ## #   # #  #        #   #    ## #   # #   #  ##   #  ## #   #",
-    r"  #   #   #   # # ####  ###   ##### # # #   # # ####  ####    #   # # # #### ",
-    r" # #  #   # ##### #  #  #  #        ## ## ##### #  #  #  #    #   ##  # #  # ",
-    r"#   # ####      # #   # #   #       #   #     # #   # #   # #####  ###  #   #",
-]
+# Author's GitHub profile photo, converted to terminal pixels
+# (32x34, ANSI-256 colour indices, base64-encoded).
+AVATAR_WIDTH = 32
+AVATAR_HEIGHT = 34
+AVATAR_DATA = (
+    "EBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ"
+    "EBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEOo7Zjs7OzvqEBAQEBAQEBAQEBAQ"
+    "EBAQEBAQEBAQEDv75+fn5+fn5+f7OxAQEBAQEBAQEBAQEBAQEBAQEBAQ5+e8vOfn"
+    "5+e8kbyREBAQEBAQEBAQEBAQEBAQEBAQEDu8OxA7O7y8Zjs7O2wQEBAQEBAQEBAQ"
+    "EBAQEBAQEBAQO7y85+e8vLyR5+fnkRAQEBAQEBAQEBAQEBAQEBAQEBA75+eRO7zn"
+    "5+c7O7y8OxAQEBAQEBAQEBAQEBAQEBAQEDvn52aRvOfnvJFmvOc7EBAQEBAQEBAQ"
+    "EBAQEBAQEBAQO+fn5+fn5+fn5+fn5zsQEBAQEBAQEBAQEBAQEBAQEBAQkefn5+fn"
+    "5+fn/+eREBAQEBAQEBAQEBAQEBAQEBAQEBA7vJHn55FmZufnZmYQEBAQEBAQEBAQ"
+    "EBAQEBAQEBAQEDvnZmZmEGY7ZjuR9BAQEBAQEBAQEBAQEBAQEBAQEBAQ6bznkWaR"
+    "57xmkec7EBAQEBAQEBAQEBAQEBAQEBAQEBAQO//n5+c7vOfnkekQEBAQEBAQEBAQ"
+    "EBAQEBAQEBAQEBAQ7Lzn5zu855EQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEGbn"
+    "ZvyQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEOvs6xAQEBAQEBAQEBAQEBAQ"
+    "EBAQEBAQEBAQEBAQ6eroEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ6RAQ"
+    "EBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEGa89OgQEBAQEBAQEBAQEBAQ"
+    "EBAQEBAQEBAQ7fiROxCR5+DnvDsQEBAQEBAQEBAQEBAQEBAQEBAQEGbn57y8irW1"
+    "ta7n52YQEBAQEBAQEBAQEBAQEBAQEOmR57xfrtjLpsvLy+Dn55HqEBAQEBAQEBAQ"
+    "EBAQEBAQ/Oe8vJHLy8rKxMTErufn5+eROxAQEBAQEBAQEBAQ6bzn57znvHzExMrK"
+    "xMq8vOfn5+e8EBAQEBAQEBAQEBDp/+fn5+fniqDEysTE4Ofn5+fn5+c7EBAQEBAQ"
+    "EBAQEBD25+fn5+fn58vExMu8vPyRkLy8vBAQEBAQEBAQEBAQEOj09viQOzs7ka6g"
+    "XxAQEBAQEDsQEBAQEBAQEBAQEBAQEBAQEBAQEBAQOxAQEBAQEBAQEBAQEBAQEBAQ"
+    "EBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ"
+    "EBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ"
+    "EBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBA="
+)
 
 # Author details exactly as given on the GitHub profile
 # (github.com/XD4RK-W4RR10R, checked 2026-12-02).
@@ -198,10 +220,9 @@ AUTHOR_DETAILS = [
     ("Twitter", "@xdark_warrior"),
     ("Location", "International"),
     ("Hireable", "Yes"),
-    ("Bio", "\"We are Anonymous. We are Legion. We do not forgive."),
-    ("", "We do not forget. Expect us\""),
-    ("GitHub stats", "12 public repos | 13 followers | 8 following"),
-    ("Joined GitHub", "2023-04-08"),
+    ("Bio", "\"We are Anonymous. We are Legion."),
+    ("", "We do not forgive. We do not forget."),
+    ("", "Expect us\""),
 ]
 
 
@@ -227,26 +248,84 @@ def colorize(line, width):
     return "".join(painted)
 
 
+def write_line(text):
+    """Print a line that may contain unicode, on Python 2 and 3."""
+    if isinstance(text, str):
+        try:
+            text = text.decode("utf-8")
+        except Exception:
+            pass
+    try:
+        sys.stdout.write(text + "\n")
+    except UnicodeEncodeError:
+        data = (text + "\n").encode("utf-8")
+        stream = getattr(sys.stdout, "buffer", sys.stdout)
+        stream.write(data)
+
+
+def avatar_lines():
+    """Render the GitHub profile photo as colour half-block pixels."""
+    pixels = base64.b64decode(AVATAR_DATA)
+    if not isinstance(pixels, bytes):
+        pixels = pixels.encode("latin-1")
+    lines = []
+    for row in range(0, AVATAR_HEIGHT, 2):
+        cells = []
+        for col in range(AVATAR_WIDTH):
+            top = pixels[row * AVATAR_WIDTH + col]
+            if isinstance(top, str):
+                top = ord(top)
+            bottom = pixels[(row + 1) * AVATAR_WIDTH + col]
+            if isinstance(bottom, str):
+                bottom = ord(bottom)
+            if use_colour():
+                cells.append(
+                    "\033[38;5;{0};48;5;{1}m\u2580\033[0m".format(top, bottom))
+            else:
+                cells.append("\u2588" if top not in (16, 232) else " ")
+        lines.append("".join(cells))
+    return lines
+
+
 def banner():
-    width = max(len(line) for line in BANNER)
-    print(paint("v{0}".format(VERSION).rjust(width), "93;1"))
-    for line in BANNER:
-        print(colorize(line, width))
-    print(colorize("=" * width, width))
-    title = "  Termux Basic Package Setup".ljust(width - 8) \
-        + "v{0}".format(VERSION)
-    print(colorize(title, width))
-    print(colorize("-" * width, width))
+    width = 64
+    inner = width - 2
+
+    def boxed(content, visible_width):
+        pad = inner - visible_width
+        left = pad // 2
+        right = pad - left
+        return (colorize("\u2551", width) + " " * left + content
+                + " " * right + colorize("\u2551", width))
+
+    write_line(colorize("\u2554" + "\u2550" * inner + "\u2557", width))
+    for line in avatar_lines():
+        write_line(boxed(line, AVATAR_WIDTH))
+    write_line(boxed("", 0))
+    name = " ".join("XD4RK-W4RR10R")
+    write_line(boxed(colorize(name, len(name)), len(name)))
+    title = "Termux Basic Package Setup"
+    version = "v{0}".format(VERSION)
+    gap = inner - len(title) - len(version) - 4
+    write_line(colorize("\u2551", width) + "  "
+               + colorize(title, len(title)) + " " * gap
+               + paint(version, "93;1") + "  "
+               + colorize("\u2551", width))
+    write_line(colorize("\u2560" + "\u2550" * inner + "\u2563", width))
     for label, value in AUTHOR_DETAILS:
         if label:
-            print("  {0} {1} {2}".format(
-                paint("{0:<14}".format(label), "96;1"),
+            text = "  {0} {1} {2}".format(
+                paint("{0:<10}".format(label), "96;1"),
                 paint(":", "95;1"),
-                paint(value, "92;1")))
+                paint(value, "92;1"))
+            visible = 2 + 10 + 3 + len(value)
         else:
-            print("  {0}   {1}".format(
-                " " * 14, paint(value, "92;1")))
-    print(colorize("=" * width, width))
+            text = "  {0}   {1}".format(" " * 10, paint(value, "92;1"))
+            visible = 2 + 10 + 3 + len(value)
+        write_line(colorize("\u2551", width) + text
+                   + " " * (inner - visible)
+                   + colorize("\u2551", width))
+    write_line(colorize("\u255a" + "\u2550" * inner + "\u255d", width))
     print(paint("  Running on Python {0}".format(
         sys.version.split()[0]), "93"))
 
