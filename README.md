@@ -158,6 +158,12 @@ against other people's systems without permission may be illegal.
 
 ## License
 
-[Apache License 2.0](LICENSE)
+**Proprietary — All Rights Reserved.** You may download and run an
+unmodified copy for your own personal, non-commercial use. Copying,
+modifying, redistributing, publishing, selling, or using this tool or
+its source code commercially requires prior written permission from
+XD Jibon Mahmud (XD4RK-W4RR10R). See [LICENSE](LICENSE) for the full
+terms. This license applies to version 5.2.2 and later; earlier
+versions remain under the license that accompanied them.
 
 Thanks for using my tool!

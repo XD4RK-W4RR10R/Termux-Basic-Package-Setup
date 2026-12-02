@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.2.2 — 2026-12-02
+
+### Changed
+
+- License changed from Apache License 2.0 to a strict proprietary
+  **All Rights Reserved** license for version 5.2.2 and later.
+  Personal, non-commercial use of an unmodified copy is permitted;
+  copying, modifying, redistributing, publishing, selling, or
+  commercial use requires prior written permission from the
+  copyright holder. Earlier versions remain under the license that
+  accompanied them.
+
 ## 5.2.1 — 2026-12-02
 
 ### Fixed

@@ -15,6 +15,12 @@ platform automatically; Termux-only packages are skipped on Linux.
 
 Created by XD Jibon Mahmud (XD4RK-W4RR10R).
 
+Copyright (c) 2023-2026 XD Jibon Mahmud (XD4RK-W4RR10R).
+All rights reserved. See the LICENSE file for the limited permission
+to download and run an unmodified copy for personal, non-commercial
+use. Copying, modifying, redistributing, or commercial use requires
+prior written permission from the copyright holder.
+
 Compatibility: this script runs on every Python version available in
 Termux -- Python 2.7 and all Python 3.x releases -- so it can be started
 with `python`, `python2` or `python3`, whichever is installed.
@@ -34,7 +40,7 @@ try:
 except NameError:
     pass  # Python 3
 
-VERSION = "5.2.1"
+VERSION = "5.2.2"
 
 # ---------------------------------------------------------------------------
 # Package catalogue
