@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.2.3 — 2026-12-02
+
+### Changed
+
+- License now states the mandatory author-credit rule explicitly:
+  anyone who copies this code or uses it in their own project must
+  give clear and prominent credit to XD Jibon Mahmud
+  (XD4RK-W4RR10R) with a link to the original repository, in their
+  README/documentation, about/credits screen, and every source file
+  containing copied or derived code. Without that credit, the
+  permission to copy or reuse the code does not apply.
+
 ## 5.2.2 — 2026-12-02
 
 ### Changed

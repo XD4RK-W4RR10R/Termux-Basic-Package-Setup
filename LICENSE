@@ -1,41 +1,63 @@
 Copyright (c) 2023-2026 XD Jibon Mahmud (XD4RK-W4RR10R)
-All rights reserved.
+All rights reserved, except for the limited permissions granted below.
 
-This license applies to version 5.2.2 and later versions of
-Termux-Basic-Package-Setup. Versions released before 5.2.2 remain
+This license applies to version 5.2.3 and later versions of
+Termux-Basic-Package-Setup. Versions released before 5.2.3 remain
 available under the license that accompanied those versions.
 
-LIMITED PERMISSION
+PERMITTED USE
 
-You may view the source code, download an unmodified copy from the
-official repository, and run that unmodified copy for your own
-personal, non-commercial use.
+You may view the source code, download a copy from the official
+repository, and run it for your own personal, non-commercial use.
+
+You may also copy, modify, and use the source code, in whole or in
+part, in your own non-commercial project, but only if every
+condition in the "MANDATORY AUTHOR CREDIT" section below is met.
+
+MANDATORY AUTHOR CREDIT
+
+Anyone who copies this code or uses it in their own project MUST
+give clear and prominent credit to the original author. The credit
+must appear in the project's README or documentation, in any
+about/credits screen the project has, and in every source file that
+contains copied or derived code. The credit must read:
+
+  Based on Termux-Basic-Package-Setup by XD Jibon Mahmud
+  (XD4RK-W4RR10R)
+  https://github.com/XD4RK-W4RR10R/Termux-Basic-Package-Setup
+
+In addition:
+
+  * all copyright, author, and license notices from the original
+    code must be kept intact and must not be removed, altered, or
+    obscured;
+  * any changes made to the original code must be clearly stated;
+  * the original author must not be presented as endorsing the new
+    project; and
+  * nobody may claim authorship of the original software or present
+    the original work as their own.
+
+If the mandatory author credit is missing, incomplete, hidden, or
+removed, the permission to copy or use the code in another project
+does not apply and automatically terminates.
 
 RESTRICTIONS
 
-Except for the limited permission above, no rights are granted.
 Without prior written permission from the copyright holder, you may
 not:
 
-  * copy or reproduce the software or its source code, in whole or
-    in part, except for copies necessarily made to download and run
-    an unmodified copy as permitted above;
-  * modify, adapt, translate, or create derivative works based on
-    the software;
-  * redistribute, publish, sublicense, rent, lease, sell, or otherwise
-    make the software or a derivative work available to any third
-    party;
-  * use the software, its source code, its name, its banner, or its
-    author information for any commercial purpose;
-  * incorporate the software or any substantial part of its source
-    code into another project, product, or service;
-  * remove, alter, or obscure any copyright, author, or license
-    notice; or
-  * claim authorship of the software or present it as your own work.
+  * sell, rent, lease, or commercially exploit the software or a
+    derivative work;
+  * redistribute or publish the software, modified or unmodified,
+    as a standalone tool or as substantially the same product;
+  * sublicense the software or grant others rights beyond those
+    granted in this license; or
+  * use the software's name, banner, or author information in a way
+    that suggests the original author created or endorses your
+    project.
 
 All rights not expressly granted in this license are reserved by the
-copyright holder. Any use outside the limited permission above
-automatically terminates the permission granted by this license.
+copyright holder.
 
 DISCLAIMER
 

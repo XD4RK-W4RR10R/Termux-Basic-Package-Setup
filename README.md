@@ -158,12 +158,22 @@ against other people's systems without permission may be illegal.
 
 ## License
 
-**Proprietary — All Rights Reserved.** You may download and run an
-unmodified copy for your own personal, non-commercial use. Copying,
-modifying, redistributing, publishing, selling, or using this tool or
-its source code commercially requires prior written permission from
-XD Jibon Mahmud (XD4RK-W4RR10R). See [LICENSE](LICENSE) for the full
-terms. This license applies to version 5.2.2 and later; earlier
-versions remain under the license that accompanied them.
+**Proprietary — All Rights Reserved, with mandatory author credit.**
+You may download and run this tool for personal, non-commercial use.
+If you copy this code or use it in your own project, you **must**
+give clear and prominent credit:
+
+> Based on Termux-Basic-Package-Setup by XD Jibon Mahmud
+> (XD4RK-W4RR10R) — https://github.com/XD4RK-W4RR10R/Termux-Basic-Package-Setup
+
+The credit must appear in your README/documentation, any
+about/credits screen, and every source file containing copied or
+derived code. Copyright and license notices must be kept intact,
+changes must be stated, and nobody may claim the original work as
+their own. Selling, commercial use, or republishing this tool as a
+standalone product requires prior written permission. See
+[LICENSE](LICENSE) for the full terms. This license applies to
+version 5.2.3 and later; earlier versions remain under the license
+that accompanied them.
 
 Thanks for using my tool!
