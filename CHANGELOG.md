@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.2.6 — 2026-12-02
+
+### Changed
+
+- README redesigned to be more stylish: centred header with logo,
+  badge rows, feature/profile/platform tables, menu preview,
+  history timeline (running since 2023), and an author card.
+
 ## 5.2.5 — 2026-12-02
 
 ### Added
