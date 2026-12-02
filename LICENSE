@@ -1,8 +1,8 @@
 Copyright (c) 2023-2026 XD Jibon Mahmud (XD4RK-W4RR10R)
 All rights reserved, except for the limited permissions granted below.
 
-This license applies to version 5.2.3 and later versions of
-Termux-Basic-Package-Setup. Versions released before 5.2.3 remain
+This license applies to version 5.2.4 and later versions of
+Termux-Basic-Package-Setup. Versions released before 5.2.4 remain
 available under the license that accompanied those versions.
 
 PERMITTED USE
@@ -35,7 +35,8 @@ In addition:
   * the original author must not be presented as endorsing the new
     project; and
   * nobody may claim authorship of the original software or present
-    the original work as their own.
+    the original work as their own; giving credit does not transfer
+    ownership of the original software to anyone else.
 
 If the mandatory author credit is missing, incomplete, hidden, or
 removed, the permission to copy or use the code in another project
@@ -50,6 +51,13 @@ not:
     derivative work;
   * redistribute or publish the software, modified or unmodified,
     as a standalone tool or as substantially the same product;
+  * create, publish, or distribute an identical or substantially
+    identical copy, clone, replica, or remake of this tool --
+    including its code, name, banner, menu, profile structure, or
+    overall presentation -- whether by copying the code or by
+    rewriting it to imitate this tool; permitted reuse in another
+    project must be part of a genuinely different project, not a
+    same-purpose clone of this tool;
   * sublicense the software or grant others rights beyond those
     granted in this license; or
   * use the software's name, banner, or author information in a way

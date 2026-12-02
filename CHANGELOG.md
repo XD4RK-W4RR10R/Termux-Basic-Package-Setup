@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.2.4 — 2026-12-02
+
+### Changed
+
+- License clarified: giving author credit does not transfer
+  ownership, and nobody may make an identical or substantially
+  identical clone/remake of this tool — including its code, name,
+  banner, menu, profile structure, or overall presentation —
+  whether by copying the code or rewriting it to imitate the tool.
+  Permitted reuse must be part of a genuinely different project.
+
 ## 5.2.3 — 2026-12-02
 
 ### Changed

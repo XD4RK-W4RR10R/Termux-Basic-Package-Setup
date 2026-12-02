@@ -20,6 +20,8 @@ All rights reserved, except for the limited permissions in the
 LICENSE file. Anyone who copies this code or uses it in their own
 project MUST give clear credit to XD Jibon Mahmud (XD4RK-W4RR10R)
 and link to the original repository, as specified in LICENSE.
+Credit does not transfer ownership, and making an identical or
+substantially identical clone/remake of this tool is not permitted.
 
 Compatibility: this script runs on every Python version available in
 Termux -- Python 2.7 and all Python 3.x releases -- so it can be started
@@ -40,7 +42,7 @@ try:
 except NameError:
     pass  # Python 3
 
-VERSION = "5.2.3"
+VERSION = "5.2.4"
 
 # ---------------------------------------------------------------------------
 # Package catalogue

@@ -170,10 +170,13 @@ The credit must appear in your README/documentation, any
 about/credits screen, and every source file containing copied or
 derived code. Copyright and license notices must be kept intact,
 changes must be stated, and nobody may claim the original work as
-their own. Selling, commercial use, or republishing this tool as a
+their own — giving credit does not transfer ownership. Making an
+identical or substantially identical clone/remake of this tool
+(including its name, banner, menu, profile structure, or overall
+presentation), selling it, commercial use, or republishing it as a
 standalone product requires prior written permission. See
 [LICENSE](LICENSE) for the full terms. This license applies to
-version 5.2.3 and later; earlier versions remain under the license
+version 5.2.4 and later; earlier versions remain under the license
 that accompanied them.
 
 Thanks for using my tool!
