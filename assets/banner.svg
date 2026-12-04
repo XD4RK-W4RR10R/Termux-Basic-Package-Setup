@@ -44,7 +44,7 @@
     <text x="647" y="398" text-anchor="middle" fill="#ffffff">Since 2023</text>
 
     <rect x="762" y="366" width="170" height="48" rx="24" fill="#2962ff"/>
-    <text x="847" y="398" text-anchor="middle" fill="#ffffff">v5.2.7</text>
+    <text x="847" y="398" text-anchor="middle" fill="#ffffff">v5.2.8</text>
 
     <rect x="952" y="366" width="250" height="48" rx="24" fill="#6a1b9a"/>
     <text x="1077" y="398" text-anchor="middle" fill="#ffffff">Termux | Linux</text>

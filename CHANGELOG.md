@@ -1,5 +1,19 @@
 # Changelog
 
+## 5.2.8 — 2026-12-03
+
+### Fixed
+
+- Fresh Termux installs no longer get stuck before the tool even
+  starts: when no mirror is selected yet and the randomly picked
+  mirror is still syncing (`pkg update` fails with a file-size/hash
+  mismatch), the README bootstrap/single command now switches the
+  main repository to the official Termux mirrors
+  (`packages.termux.dev`, then `packages-cf.termux.dev`) and retries.
+- The tool itself now does the same automatic mirror recovery
+  whenever refreshing the package list fails on Termux, restoring
+  the original `sources.list` if the official mirrors also fail.
+
 ## 5.2.7 — 2026-12-02
 
 ### Changed

@@ -42,7 +42,7 @@ try:
 except NameError:
     pass  # Python 3
 
-VERSION = "5.2.7"
+VERSION = "5.2.8"
 
 # ---------------------------------------------------------------------------
 # Package catalogue
@@ -441,6 +441,76 @@ MANAGER_COMMANDS = {
                "install": ["apk", "add"]},
 }
 
+# Official Termux mirrors used only when the currently selected mirror
+# cannot refresh the package index (for example on a fresh Termux
+# install where no mirror was selected yet and the randomly picked
+# mirror is still syncing, which makes apt fail with a file-size/hash
+# mismatch). The primary host is tried first, then its Cloudflare
+# mirror. If both fail, the original sources.list is restored.
+TERMUX_OFFICIAL_MIRRORS = [
+    "https://packages.termux.dev/apt/termux-main",
+    "https://packages-cf.termux.dev/apt/termux-main",
+]
+
+
+def termux_sources_path():
+    prefix = os.environ.get("PREFIX") or \
+        "/data/data/com.termux/files/usr"
+    return os.path.join(prefix, "etc", "apt", "sources.list")
+
+
+def update_package_index(manager, prefix, commands, dry_run=False):
+    """Refresh the package index, recovering from a broken mirror.
+
+    On Termux, if `pkg update` fails, switch the main repository to
+    the official mirrors one by one and retry, so a fresh install
+    with no (or a still-syncing) mirror selected does not block the
+    whole setup. Returns True when the index refreshed cleanly.
+    """
+    if not commands["update"]:
+        return True
+    if run(prefix + commands["update"], dry_run) == 0:
+        return True
+    if manager != "pkg" or dry_run:
+        print(paint("Package list update failed; continuing anyway.",
+                    "91"))
+        return False
+
+    print(paint("Package list update failed -- the selected Termux "
+                "mirror may not be selected yet or may still be "
+                "syncing. Trying the official mirrors...", "93"))
+    sources = termux_sources_path()
+    original = None
+    try:
+        with open(sources) as handle:
+            original = handle.read()
+    except (IOError, OSError):
+        pass
+    for mirror in TERMUX_OFFICIAL_MIRRORS:
+        try:
+            with open(sources, "w") as handle:
+                handle.write("deb {0} stable main\n".format(mirror))
+        except (IOError, OSError):
+            print(paint("Could not write {0}; run termux-change-repo "
+                        "to pick a working mirror.".format(sources),
+                        "91"))
+            return False
+        print(paint("Switched main repository to {0}".format(mirror),
+                    "96"))
+        if run(prefix + commands["update"]) == 0:
+            print(paint("Mirror fixed; package list updated.", "92"))
+            return True
+    if original is not None:
+        try:
+            with open(sources, "w") as handle:
+                handle.write(original)
+        except (IOError, OSError):
+            pass
+    print(paint("Official mirrors did not work either; run "
+                "termux-change-repo to pick a working mirror, then "
+                "run this tool again.", "91"))
+    return False
+
 
 def detect_platform():
     """Return (platform_name, package_manager or None)."""
@@ -613,16 +683,13 @@ def install(profile, manager, dry_run=False, upgrade=True, extra=None):
         print("Skipped on this platform: {0}".format(", ".join(skipped)))
 
     if upgrade:
-        if commands["update"]:
-            if run(prefix + commands["update"], dry_run) != 0:
-                print(paint("Package list update failed; "
-                            "continuing anyway.", "91"))
+        update_package_index(manager, prefix, commands, dry_run)
         if run(prefix + commands["upgrade"], dry_run) != 0:
             print(paint("Upgrade reported problems; continuing anyway.",
                         "91"))
     elif commands["update"]:
         # Still refresh the index so installs find current packages.
-        run(prefix + commands["update"], dry_run)
+        update_package_index(manager, prefix, commands, dry_run)
 
     if dry_run:
         run(prefix + commands["install"] + packages, dry_run=True)

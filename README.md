@@ -8,7 +8,7 @@
 
 ![Since 2023](https://img.shields.io/badge/Since-2023-brightgreen?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-red?style=for-the-badge)
-![Version](https://img.shields.io/badge/Version-5.2.7-blue?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-5.2.8-blue?style=for-the-badge)
 
 ![Python](https://img.shields.io/badge/Python-2.7%20%7C%203.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Termux%20%7C%20Linux-black?style=for-the-badge)
@@ -47,7 +47,7 @@ automatically (for example `python` → `python3` on Debian/Ubuntu,
 | 🆕 **Latest versions** | Package names are not pinned, so you always get the newest release your repository offers |
 | 🐍 **Runs on every Python** | Python 2.7 and all Python 3.x — `python`, `python2` or `python3` can all start it |
 | 🔁 **Safe to re-run** | Already-installed packages are skipped |
-| 🛡️ **Resilient** | Unavailable/failed packages are reported at the end and never block the rest |
+| 🛡️ **Resilient** | Unavailable/failed packages are reported at the end and never block the rest; on Termux a broken/unselected mirror is auto-fixed via the official mirrors |
 | 👀 **Dry-run mode** | Preview exactly what would happen before installing anything |
 | 🖼️ **Fresh-page banner** | Opens on a clean page with a compact colour banner: author photo, tool name, version and profile info |
 | ↩️ **Back button** | Every sub-screen has **[B] Back** to the main menu; **[0] Exit** leaves the tool |
@@ -57,8 +57,16 @@ automatically (for example `python` → `python3` on Debian/Ubuntu,
 
 ### 📱 Termux
 
+On a **fresh Termux install** no mirror is selected yet, and the
+randomly picked mirror can still be syncing, which makes the first
+`pkg update` fail with a file-size/hash mismatch. The commands below
+handle that automatically: if the update fails, they switch the main
+repository to the official Termux mirrors and retry. The tool itself
+does the same mirror recovery whenever it refreshes the package list.
+
 ```bash
-pkg update && pkg install git python -y
+{ pkg update -y || { printf 'deb https://packages.termux.dev/apt/termux-main stable main\n' > "$PREFIX/etc/apt/sources.list" && pkg update -y; } || { printf 'deb https://packages-cf.termux.dev/apt/termux-main stable main\n' > "$PREFIX/etc/apt/sources.list" && pkg update -y; }; }
+pkg install git python -y
 git clone https://github.com/XD4RK-W4RR10R/Termux-Basic-Package-Setup.git
 cd Termux-Basic-Package-Setup
 python XD-Setup.py
@@ -67,7 +75,7 @@ python XD-Setup.py
 **Single command:**
 
 ```bash
-pkg install git python -y && rm -rf Termux-Basic-Package-Setup && git clone https://github.com/XD4RK-W4RR10R/Termux-Basic-Package-Setup.git && cd Termux-Basic-Package-Setup && python XD-Setup.py
+{ pkg update -y || { printf 'deb https://packages.termux.dev/apt/termux-main stable main\n' > "$PREFIX/etc/apt/sources.list" && pkg update -y; } || { printf 'deb https://packages-cf.termux.dev/apt/termux-main stable main\n' > "$PREFIX/etc/apt/sources.list" && pkg update -y; }; } && pkg install git python -y && rm -rf Termux-Basic-Package-Setup && git clone https://github.com/XD4RK-W4RR10R/Termux-Basic-Package-Setup.git && cd Termux-Basic-Package-Setup && python XD-Setup.py
 ```
 
 ### 🐧 Linux
@@ -221,7 +229,7 @@ identical or substantially identical clone/remake of this tool
 presentation), selling it, commercial use, or republishing it as a
 standalone product requires prior written permission. See
 [LICENSE](LICENSE) for the full terms. This license applies to
-version 5.2.7 and later; earlier versions remain under the license
+version 5.2.8 and later; earlier versions remain under the license
 that accompanied them.
 
 ---
